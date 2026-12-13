@@ -2,6 +2,7 @@ _agda
 _agda.stage
 _cache
 _site
+.site-manifest
 agda-ffi/dist
 *.agdai
 MAlonzo

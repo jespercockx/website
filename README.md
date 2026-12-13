@@ -11,12 +11,13 @@ Source for <https://jesper.cx> (also reachable via the fallback domain
 The usual entry point is [`just`](https://github.com/casey/just):
 
 ```sh
-just          # compile the generator and build _site/
+just          # compile the generator and build _site/ (incremental)
 just watch    # rebuild on changes and serve at http://localhost:8000
 just serve    # build, then serve _site/
+just rebuild  # rebuild _site/ from scratch
 just agda     # force a full Agda recheck, then build
-just clean    # remove _site/, _cache/ and generated Agda output
-just deploy   # build, then upload with deploy_website.sh
+just clean    # remove _site/, _cache/, generated Agda output and the manifest
+just deploy   # rebuild from scratch, then upload with deploy_website.sh
 ```
 
 `just watch` watches the content directories and `site.hs`; it re-runs Agda when
@@ -41,17 +42,22 @@ nixpkgs snapshot.
 ## How the build stays fast
 
 The expensive part is Agda, and `site.hs` only re-runs it when a `.lagda.md`
-file is newer than the stamp left by the previous run. (Agda output is written
-to a staging directory and copied over only when it actually changed, so the
-generated files stay stable.)
+file is newer than the stamp left by the previous run. (Agda writes to a staging
+directory and only changed files are copied into `_agda`, so unedited posts are
+left untouched.)
 
-Hakyll then rebuilds `_site/` from scratch on every `just build`. That is
-deliberate: Hakyll's incremental store only records what has been compiled, so
-if files ever vanish from `_site/` an incremental build will not recreate them
-(which shows up as a site with no styling). A clean build guarantees a complete
-`_site/` and only takes a couple of seconds, since Agda is cached separately.
+Hakyll's build is incremental too: an unchanged `just build` reports nothing to
+do, and editing one page only rebuilds that page and the pages that depend on
+it.
 
-If you ever see missing output, `just clean && just build` always fixes it.
+The one wrinkle is that Hakyll's store remembers *what* was compiled, but not
+that the output still exists. If something deletes part of `_site/` (for
+instance a file-sync client), an incremental build would not repair it. So
+`just build` records the files it produced in `.site-manifest` and, if any of
+them is missing before the next build, falls back to a clean rebuild. `just
+rebuild` forces that from scratch, and `just deploy` always does it.
+
+If anything ever looks wrong, `just rebuild` is the big hammer.
 
 ## Deploying
 

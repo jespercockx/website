@@ -1,38 +1,66 @@
-# Build, preview, and deploy tasks for jesper.sikanda.be.
+# Build, preview, and deploy tasks for jesper.cx.
 #
 # Run `just` with no arguments to build, or `just --list` to see everything.
 
 set shell := ["bash", "-euo", "pipefail", "-c"]
 
-# Source paths that `watch` should react to.
-watch_paths := "agda-posts posts pages reviews publications talks templates css site.hs Website.cabal"
+# Records the files produced by the last build; used to detect and repair a
+# _site/ that something else removed (see `build`).
+manifest := ".site-manifest"
 
 # ---------------------------------------------------------------------------
 # Building
 
-# Compile the generator and build a complete _site/ from scratch.
-#
-# This cleans first on purpose: Hakyll's store only records what has been
-# compiled, so if files ever disappear from _site/ (e.g. an external sync tool
-# removing them) an incremental build will silently not recreate them. A full
-# build costs only a couple of seconds because the expensive Agda step is
-# cached separately.
+# Builds are incremental: both Agda and Hakyll are cached, so an unchanged
+# build is near-instant. Hakyll's store, however, only records *what* has been
+# compiled -- not that the output still exists -- so before building we check
+# the previous build's manifest and fall back to a full rebuild if any produced
+# file is missing from _site/ (for example if something deleted part of it).
+
+# Compile the generator and build the site incrementally.
 build:
+    #!/usr/bin/env bash
+    set -euo pipefail
     cabal build exe:site
-    "$(cabal list-bin exe:site)" rebuild
+    if [ -d _cache ]; then
+      stale=0
+      if [ ! -s {{manifest}} ]; then
+        stale=1
+      else
+        while IFS= read -r f; do
+          [ -n "$f" ] || continue
+          if [ ! -e "_site/$f" ]; then stale=1; break; fi
+        done < {{manifest}}
+      fi
+      if [ "$stale" = 1 ]; then
+        echo "site: _site is incomplete; rebuilding from scratch" >&2
+        rm -rf _cache _site
+      fi
+    fi
+    "$(cabal list-bin exe:site)" build
+    ( cd _site && find . -type f -printf '%P\n' | sort ) > {{manifest}}
 
 # Alias for `build`.
 b: build
+
+# Rebuild everything from scratch.
+rebuild:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    cabal build exe:site
+    "$(cabal list-bin exe:site)" rebuild
+    ( cd _site && find . -type f -printf '%P\n' | sort ) > {{manifest}}
 
 # Force a full Agda recheck before building.
 agda:
     rm -f _agda/.agda-stamp
     just build
 
-# Remove _site/, _cache/, and all generated Agda output.
+# Remove _site/, _cache/, generated Agda output, and the build manifest.
 clean:
     -cabal run -v0 exe:site -- clean
     rm -rf _agda _agda.stage _site
+    rm -f {{manifest}}
 
 # Install the `site` executable into ~/.cabal/bin.
 install:
@@ -98,6 +126,6 @@ watch:
 # ---------------------------------------------------------------------------
 # Deploying
 
-# Build and upload the site to the web server.
-deploy: build
+# Build from scratch and upload the site to the web server.
+deploy: rebuild
     ./deploy_website.sh

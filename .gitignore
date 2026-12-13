@@ -12,6 +12,7 @@ _agda
 _agda.stage
 _cache
 _site
+.site-manifest
 dist
 dist-newstyle
 cabal.sandbox.config
