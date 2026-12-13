@@ -148,6 +148,16 @@ main .date {
   color: var(--ink-muted);
 }
 
+/* RSS feed icons shown next to headings */
+.rss {
+  display: inline-block;
+  color: var(--ink-muted);
+  text-decoration: none;
+  vertical-align: baseline;
+}
+.rss svg { vertical-align: -.06em; }
+.rss:hover { color: var(--ink); }
+
 /* 7. Code --------------------------------------------------------- */
 code {
   padding: .15em .35em;

@@ -19,6 +19,10 @@
               href="https://jesper.cx/rss.xml">
         <link rel="alternate" type="application/atom+xml" title="Atom"
               href="https://jesper.cx/atom.xml">
+        <link rel="alternate" type="application/rss+xml" title="Reviews RSS"
+              href="https://jesper.cx/reviews-rss.xml">
+        <link rel="alternate" type="application/atom+xml" title="Reviews Atom"
+              href="https://jesper.cx/reviews-atom.xml">
     </head>
     <body>
         <header>
@@ -36,7 +40,7 @@
         </header>
 
         <main role="main">
-            <h1>$title$</h1>
+            <h1>$title$$if(feed)$ $rss(feed)$$endif$</h1>
             $body$
         </main>
 

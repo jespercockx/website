@@ -52,6 +52,23 @@ hakyllMain = hakyll $ do
           agdaPosts  <- loadAll $ fromString (agdaOutputDir </> "*.md")
           recentFirst $ plainPosts ++ agdaPosts
 
+        getReviews =
+          recentFirst =<< loadAll "reviews/*"
+
+        -- For the feeds we want just the article body (the @content@
+        -- snapshot), not the surrounding page, and with absolute URLs so the
+        -- entries render correctly outside the site.
+        getFeedPosts = do
+          plainPosts <- loadAllSnapshots "posts/*" "content"
+          agdaPosts  <- loadAllSnapshots
+                            (fromString (agdaOutputDir </> "*.md")) "content"
+          mapM absoluteUrls =<< recentFirst (plainPosts ++ agdaPosts)
+
+        getFeedReviews =
+          mapM absoluteUrls
+              =<< recentFirst
+              =<< loadAllSnapshots "reviews/*" "content"
+
     match "images/*" $ do
         route   idRoute
         compile copyFileCompiler
@@ -120,20 +137,36 @@ hakyllMain = hakyll $ do
 
     match "index.html" $ do
         route idRoute
-        compile $ getPosts >>= renderList "posts" postCtx . take 3
+        compile $ do
+            posts   <- take 3 <$> getPosts
+            reviews <- take 3 <$> getReviews
+            renderLists
+                [ ("posts",   postCtx,   posts)
+                , ("reviews", reviewCtx, reviews) ]
 
     create ["rss.xml"] $ do
         route idRoute
-        compile $ getPosts >>= renderRss myFeedConfiguration feedCtx
+        compile $ getFeedPosts >>= renderRss myFeedConfiguration feedCtx
 
     create ["atom.xml"] $ do
         route idRoute
-        compile $ getPosts >>= renderAtom myFeedConfiguration feedCtx
+        compile $ getFeedPosts >>= renderAtom myFeedConfiguration feedCtx
+
+    -- Book reviews get their own feeds, separate from the blog.
+    create ["reviews-rss.xml"] $ do
+        route idRoute
+        compile $ getFeedReviews >>= renderRss myReviewFeedConfiguration reviewFeedCtx
+
+    create ["reviews-atom.xml"] $ do
+        route idRoute
+        compile $ getFeedReviews >>= renderAtom myReviewFeedConfiguration reviewFeedCtx
 
     match "templates/*" $ compile templateCompiler
 
   where
-    feedCtx = postCtx <> bodyField "description"
+    feedCtx = escapedTitleField <> postCtx <> bodyField "description"
+
+    reviewFeedCtx = escapedTitleField <> reviewCtx <> bodyField "description"
 
 
 --------------------------------------------------------------------------------
@@ -152,9 +185,61 @@ canonicalCtx = field "canonical" $ \item -> do
         Nothing -> siteRoot ++ "/"
         Just fp -> siteRoot ++ toUrl fp
 
--- | 'defaultContext' plus the site-specific @canonical@ field.
+-- | Make all URLs in an item absolute, so that its content can be embedded
+-- outside its own page (e.g. in a feed reader). Root-relative URLs are
+-- prefixed with the site root, while URLs relative to the page are resolved
+-- against the page's own URL.
+absoluteUrls :: Item String -> Compiler (Item String)
+absoluteUrls item = do
+    mroute <- getRoute (itemIdentifier item)
+    return $ case mroute of
+        Nothing -> item
+        Just r  -> fmap (withUrls (resolveUrl r)) item
+
+-- | Resolve a single URL found on the page living at @page@ to an absolute URL.
+resolveUrl :: FilePath -> String -> String
+resolveUrl page url
+    | null url             = url
+    | isExternalUrl url    = url
+    | "/" `isPrefixOf` url = siteRoot ++ url
+    | otherwise            = siteRoot ++ "/" ++ dirPart ++ url
+  where
+    dir     = takeDirectory page
+    dirPart = if dir == "." then "" else dir ++ "/"
+
+    -- Leave URLs with a scheme, protocol-relative URLs, and fragments alone.
+    isExternalUrl u = "#" `isPrefixOf` u
+                   || "//" `isPrefixOf` u
+                   || any (`isPrefixOf` u) schemes
+    schemes = ["http:", "https:", "mailto:", "data:", "tel:", "ftp:", "irc:"]
+
+-- | 'defaultContext' plus the site-specific @canonical@ and @rss@ fields.
 siteCtx :: Context String
-siteCtx = canonicalCtx <> defaultContext
+siteCtx = canonicalCtx <> rssField <> defaultContext
+
+-- | A callable @$rss(url)$@ field expanding to a small RSS icon linking to the
+-- given feed URL. Used to advertise a feed next to a heading.
+rssField :: Context String
+rssField = functionField "rss" $ \args _ -> case args of
+    [url] -> return (rssIcon url)
+    _     -> fail "rss: expected exactly one feed URL argument"
+
+rssIcon :: String -> String
+rssIcon url =
+    "<a class=\"rss\" href=\"" ++ url ++ "\" title=\"RSS feed\" aria-label=\"RSS feed\">"
+    ++ "<svg viewBox=\"0 0 24 24\" width=\"0.9em\" height=\"0.9em\" fill=\"currentColor\""
+    ++ " aria-hidden=\"true\" focusable=\"false\">"
+    ++ "<path d=\"M6.18 15.64a2.18 2.18 0 0 1 2.18 2.18C8.36 19 7.38 20 6.18 20 5 20 4 19 4 17.82a2.18 2.18 0 0 1 2.18-2.18M4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27V4.44m0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93V10.1Z\"/>"
+    ++ "</svg></a>"
+
+-- | The @title@ field, escaped for use in XML feeds. The default title comes
+-- straight from the metadata, so titles containing e.g. @&@ would otherwise
+-- produce invalid feed XML.
+escapedTitleField :: Context a
+escapedTitleField = field "title" $ \item -> do
+    meta <- getMetadataField (itemIdentifier item) "title"
+    let fallback = takeBaseName (toFilePath (itemIdentifier item))
+    return $ escapeHtml $ maybe fallback id meta
 
 -- | Compile a markdown resource body with the site's pandoc settings.
 compiledBody :: Compiler (Item String)
@@ -175,14 +260,23 @@ articlePage tpl ctx = compiledBody
     >>= loadAndApplyTemplate "templates/default.html" (ctx <> siteCtx)
     >>= relativizeUrls
 
--- | Render a list page, exposing @items@ to the body under @field@.
-renderList :: String -> Context String -> [Item String] -> Compiler (Item String)
-renderList fieldName itemCtx items = do
-    let bodyCtx = mconcat [ listField fieldName itemCtx (return items), siteCtx ]
+-- | Render a list page, exposing one or more lists to the body under the given
+-- field names (each with its own item context).
+renderLists :: [(String, Context String, [Item String])] -> Compiler (Item String)
+renderLists groups = do
+    let bodyCtx =
+            mconcat [ listField name ctx (return items)
+                    | (name, ctx, items) <- groups ]
+            <> siteCtx
     getResourceBody
         >>= applyAsTemplate bodyCtx
         >>= loadAndApplyTemplate "templates/default.html" siteCtx
         >>= relativizeUrls
+
+-- | Render a list page, exposing @items@ to the body under @field@.
+renderList :: String -> Context String -> [Item String] -> Compiler (Item String)
+renderList fieldName itemCtx items =
+    renderLists [(fieldName, itemCtx, items)]
 
 -- | Render a list page from every resource matching @pat@, newest first.
 listPage :: Pattern -> String -> Context String -> Compiler (Item String)
@@ -245,6 +339,15 @@ myFeedConfiguration :: FeedConfiguration
 myFeedConfiguration = FeedConfiguration
     { feedTitle       = "Jesper Cockx's Blog"
     , feedDescription = "My blog on everything Agda, dependent types, and life"
+    , feedAuthorName  = "Jesper Cockx"
+    , feedAuthorEmail = "jesper@sikanda.be"
+    , feedRoot        = "https://jesper.cx"
+    }
+
+myReviewFeedConfiguration :: FeedConfiguration
+myReviewFeedConfiguration = FeedConfiguration
+    { feedTitle       = "Jesper Cockx's Book Reviews"
+    , feedDescription = "Book reviews by Jesper Cockx"
     , feedAuthorName  = "Jesper Cockx"
     , feedAuthorEmail = "jesper@sikanda.be"
     , feedRoot        = "https://jesper.cx"
