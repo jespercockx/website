@@ -106,7 +106,7 @@ hakyllMain = hakyll $ do
         route   $ gsubRoute (agdaOutputDir </> "") (const "posts")
         compile copyFileCompiler
 
-    -- book reviews (kept separate from blog posts)
+    -- reviews of books and other media (kept separate from blog posts)
     match "reviews/*" $ do
         route   $ setExtension "html"
         compile $ articlePage "templates/review.html" reviewCtx
@@ -152,7 +152,7 @@ hakyllMain = hakyll $ do
         route idRoute
         compile $ getFeedPosts >>= renderAtom myFeedConfiguration feedCtx
 
-    -- Book reviews get their own feeds, separate from the blog.
+    -- Reviews get their own feeds, separate from the blog.
     create ["reviews-rss.xml"] $ do
         route idRoute
         compile $ getFeedReviews >>= renderRss myReviewFeedConfiguration reviewFeedCtx
@@ -291,7 +291,7 @@ postCtx = dateField "date" "%B %e, %Y" <> defaultContext
 publicationCtx :: Context String
 publicationCtx = dateField "date" "%B %Y" <> defaultContext
 
--- | Context for a book review. In addition to the usual fields, the metadata
+-- | Context for a review. In addition to the usual fields, the metadata
 -- of a review contains a @score@ (an integer from 1 to 5) which is exposed as
 -- a field with the same name as well as a @stars@ field rendering it as
 -- filled/empty star characters.
@@ -346,8 +346,8 @@ myFeedConfiguration = FeedConfiguration
 
 myReviewFeedConfiguration :: FeedConfiguration
 myReviewFeedConfiguration = FeedConfiguration
-    { feedTitle       = "Jesper Cockx's Book Reviews"
-    , feedDescription = "Book reviews by Jesper Cockx"
+    { feedTitle       = "Jesper Cockx's Reviews"
+    , feedDescription = "Reviews of books, films, series, games, podcasts, and more by Jesper Cockx"
     , feedAuthorName  = "Jesper Cockx"
     , feedAuthorEmail = "jesper@sikanda.be"
     , feedRoot        = "https://jesper.cx"

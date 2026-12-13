@@ -1,6 +1,6 @@
 <article>
     <p class="date">
-      $if(author)$by $author$ &middot; $endif$rated $stars$ ($score$/5) on $date$$if(goodreads)$ &middot; <a href="$goodreads$">Goodreads</a>$endif$
+      $if(author)$by $author$ &middot; $endif$$if(score)$rated $stars$ ($score$/5) $endif$on $date$$if(goodreads)$ &middot; <a href="$goodreads$">Goodreads</a>$endif$$if(link)$ &middot; <a href="$link$">Website</a>$endif$
     </p>
     $body$
 </article>
