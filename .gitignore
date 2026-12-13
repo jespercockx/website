@@ -1,3 +1,7 @@
+# Large binaries that don't belong in git (history was pruned 2026-12-13)
+*.flv
+files/overlapping/agda-overlapping.zip
+
 agda-ffi/dist
 *.agdai
 MAlonzo
