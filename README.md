@@ -68,8 +68,5 @@ If anything ever looks wrong, `just rebuild` is the big hammer.
 DEPLOY_DEST=user@host:/path/ ./deploy_website.sh
 ```
 
-The GitHub Actions workflow (`.github/workflows/deploy.yml`) builds and deploys
-on pushes to `main`. It expects two repository secrets:
-
-- `DEPLOY_DEST` — e.g. `user@host:/srv/jesper/public_html/`
-- `SSH_PRIVATE_KEY` — the private key for that host
+Deploys are run locally; there is no CI. Build and upload with `just deploy`
+(or run `./deploy_website.sh` after a build).
