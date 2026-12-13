@@ -2,6 +2,7 @@
 title: "My challenge for you in 2021: Do the most good you can"
 author: Jesper
 date: 2020-12-24
+tags: effective-altruism
 ---
 
 *(Deze post is ook vertaald naar het [nederlands](uitdaging-voor-2021.html).)*

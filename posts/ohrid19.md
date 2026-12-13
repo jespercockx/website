@@ -2,6 +2,7 @@
 date: 2019-09-13
 title: EUTYPES '19 Summer School in Ohrid
 author: Jesper
+tags: academia, teaching
 ---
 
 I gave a course about Correct-by-Construction Programming in Agda at

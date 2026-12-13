@@ -2,6 +2,7 @@
 date: 2026-01-22
 title: 'Introduction to Coinduction in Agda Part 1: Coinductive Programming'
 author: Jesper
+tags: agda, teaching
 ---
 
 

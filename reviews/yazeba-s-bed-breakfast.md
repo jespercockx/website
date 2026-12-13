@@ -4,6 +4,7 @@ author: "Jay Dragon"
 score: 5
 date: 2025-01-21
 goodreads: https://www.goodreads.com/book/show/222484342
+tags: ttrpg
 ---
 
 "When we were little, we were taught that a story is a sequence of events with a beginning, middle and end. But that's not how all stories work: some loop around on themselves, some are told out of sequence, and some never end."

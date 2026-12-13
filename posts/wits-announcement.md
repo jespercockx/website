@@ -2,6 +2,7 @@
 date: 2021-10-15
 title: "WITS '21: First International Workshop on the Implementation of Type Systems"
 author: Jesper
+tags: academia
 ---
 
 I am organizing the First International Workshop on the Implementation

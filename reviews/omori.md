@@ -3,6 +3,7 @@ title: "Omori"
 score: 5
 date: 2022-12-31
 link: https://www.omori-game.com/en
+tags: game
 ---
 
 > _This game contains depictions of depression, anxiety, and suicide, and may not be suitable for all audiences._

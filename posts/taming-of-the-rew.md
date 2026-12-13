@@ -2,6 +2,7 @@
 date: 2021-01-07
 title: The Taming of the Rew
 author: Jesper
+tags: agda, academia
 ---
 
 Back in 2019, I wrote [two](hack-your-type-theory.html) [posts](rewriting-type-theory.html) about user-definable rewrite rules in Agda (which have since then been rewritten into [a TYPES paper](https://drops.dagstuhl.de/opus/volltexte/2020/13066/))

@@ -4,6 +4,7 @@ author: "Tim Urban"
 score: 2
 date: 2023-03-04
 goodreads: https://www.goodreads.com/book/show/102146148
+tags: book
 ---
 
 Update: please go read the review on Put A Num On It here for a much deeper analysis of some points that the book hopelessly misses: https://putanumonit.com/2023/03/06/whats-not-our-problem/

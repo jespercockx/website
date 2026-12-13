@@ -2,6 +2,7 @@
 date: 2019-11-12
 title: "Announcement: I'm moving to Delft!"
 author: Jesper
+tags: academia, personal
 ---
 
 I'm very glad to announce that starting on the 1st of December, I will

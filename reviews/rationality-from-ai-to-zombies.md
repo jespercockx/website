@@ -4,6 +4,7 @@ author: "Eliezer Yudkowsky"
 score: 5
 date: 2016-10-29
 goodreads: https://www.goodreads.com/book/show/26853864
+tags: book
 ---
 
 Do you consider yourself rational? Do you think being rational is <i>important</i>? After reading this book, my answers to these questions are "not very much at all" and "it's the most important thing in the world". More than anything I've read before, this book gives me the sense of being important, in a way that if more people read this book and <i>get it</i> then the world would be a <i>much, much</i> nicer place to live.

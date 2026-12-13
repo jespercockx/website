@@ -4,6 +4,7 @@ author: "Sophie Tardy-Joubert"
 score: 5
 date: 2026-05-23
 goodreads: https://www.goodreads.com/book/show/122324012
+tags: comic, teaching
 ---
 
 This is the life and pedagogical philosophy of Celestin Freinet in comic book format. Freinet is known for his focus on curiosity-driven learning, introducing the printing press and other technologies into the classroom as ways for students to express themselves, and his radically democratic and participatory approach to education. This book gives a wonderful depiction of how his life experiences gave shape to his approach and how he brought it into practice in different public schools in France and eventually - after protests forced him to leave - in his own school in the south of France.

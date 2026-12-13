@@ -4,6 +4,7 @@ author: "Darren   McKee"
 score: 4
 date: 2024-11-11
 goodreads: https://www.goodreads.com/book/show/202416160
+tags: book
 ---
 
 This book present a very accessible yet comprehensive version of the reasons why we ought to be worried about the future of AI. Not because it is definitely going to turn rogue on us and kill all humans, but because of a general trend of quickly increasing capabilities combined with the large uncertainty around the precise form these capabilities will take. 

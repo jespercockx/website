@@ -4,6 +4,7 @@ author: "Javier Zamora"
 score: 5
 date: 2025-02-15
 goodreads: https://www.goodreads.com/book/show/59900688
+tags: book
 ---
 
 This is a very special book. I don't think I've ever read to anything like it before. I listened to the audiobook version read by the author, which I can highly recommend.

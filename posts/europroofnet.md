@@ -2,6 +2,7 @@
 date: 2021-10-15
 title: "EuroProofNet: the European research network on digital proofs"
 author: Jesper
+tags: academia
 ---
 
 EuroProofNet is the European research network on digital proofs. It

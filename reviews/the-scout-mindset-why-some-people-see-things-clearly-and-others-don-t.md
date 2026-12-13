@@ -4,6 +4,7 @@ author: "Julia Galef"
 score: 5
 date: 2021-12-30
 goodreads: https://www.goodreads.com/book/show/42041926
+tags: book
 ---
 
 Are you a fan of [Thinking, Fast and Slow](https://www.goodreads.com/book/show/11468377), [The Story of Us](https://www.goodreads.com/book/show/52020998), or [Rationality: From AI to Zombies](https://www.goodreads.com/book/show/25131230)? Or are you interested in having more accurate beliefs, making better decisions, and persuading people more often? Then I predict with high probability that you will enjoy reading this book and get something valuable out of it.

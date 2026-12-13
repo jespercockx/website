@@ -2,6 +2,7 @@
 date: 2024-02-10
 title: 6 Reasons in favor of a core language, and 5 against
 author: Jesper
+tags: agda, academia
 ---
 
 As a person who has worked quite a bit on Agda, I sometimes get the question why Agda does not have a proper core language. And it's a valid question, given that most - if not all - closely related languages do have a (reasonably) well defined core language.

@@ -2,6 +2,7 @@
 date: 2024-03-10
 title: Ten Thinkers Who Shaped My Worldview
 author: Jesper
+tags: personal
 ---
 
 I believe it is our responsibility as world citizens to help building a better world and to protect those who cannot easily protect themselves.

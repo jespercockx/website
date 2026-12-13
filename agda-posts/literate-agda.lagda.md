@@ -2,6 +2,7 @@
 date: 2019-07-09
 title: Writing Agda blog posts in literate markdown
 author: Jesper
+tags: agda, teaching
 ---
 
 So you got to admit all the cool kids are doing it nowadays: writing

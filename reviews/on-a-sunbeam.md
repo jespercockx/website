@@ -4,6 +4,7 @@ author: "Tillie Walden"
 score: 5
 date: 2025-07-24
 goodreads: https://www.goodreads.com/book/show/36952615
+tags: comic
 ---
 
 This is a masterpiece of visual storytelling. Everything from the lines, the colors, the lightning to the positioning, the framing, the pacing makes a bold and deliberate statement about the vision of the author of this world and story. Does there need to be a pretty starry sky in well over half of the panels? Maybe not, but it sure gives a message about what makes this world different from our own.

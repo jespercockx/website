@@ -4,6 +4,7 @@ author: "Joan Tollifson"
 score: 5
 date: 2025-11-22
 goodreads: https://www.goodreads.com/book/show/28552586
+tags: book
 ---
 
 This is a book about non-dual insight, something you could roughly describe as 'the direct experience of everything that happens as one undivided whole'. It straddles the line between spirituality, philosophy, psychology, and self-help. I'm unsure whether this is one of the most profound books that I've ever read, or complete nonsense. Perhaps it is both.

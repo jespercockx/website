@@ -4,6 +4,7 @@ author: "Michael Ende"
 score: 5
 date: 2025-12-17
 goodreads: https://www.goodreads.com/book/show/68811
+tags: book, fiction
 ---
 
 It's impossible for me not to compare this book with my favorite childhood book, The Neverending Story. Momo was written six years earlier, and some of that is visible in the writing style (which is a bit finicky at points), the more limited scope, and the smaller cast of characters. But the story of Momo also has a kind of maturity that makes it stand out as more than just a childrens' story and very much worth reading in its own right.

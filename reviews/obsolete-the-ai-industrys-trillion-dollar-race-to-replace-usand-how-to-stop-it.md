@@ -4,6 +4,7 @@ author: "Garrison Lovely"
 score: 4
 date: 2026-12-13
 goodreads: https://www.goodreads.com/book/show/216881355
+tags: book
 ---
 
 You'd have to be stupid to read a book about AI published in 2026 and expect it to give any kind of satisfying synthesis to the myriad of discussions on the topic that are all happening everywhere all the time. How could any argument in it hold up with the literal eternities of new developments that happen in the months between when the book was written and you read it? And yet, while this book isn't nearly perfect, it does a much better job than I thought was possible.

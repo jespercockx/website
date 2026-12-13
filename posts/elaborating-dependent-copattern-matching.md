@@ -2,6 +2,7 @@
 date: 2018-09-22
 title: Elaborating Dependent (Co)pattern Matching
 author: Jesper
+tags: agda, academia
 ---
 
 It has been a while since my last (and first) post, so here is a

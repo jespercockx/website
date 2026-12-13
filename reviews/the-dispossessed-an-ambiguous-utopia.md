@@ -4,6 +4,7 @@ author: "Ursula K. Le Guin"
 score: 5
 date: 2026-03-13
 goodreads: https://www.goodreads.com/book/show/13651
+tags: book, fiction
 ---
 
 Why did I not read this book until now? I knew it would be good, yet it easily exceeded my expectations. This easily goes directly onto my shelf of all-time favorite books. I might even have to start calling myself an Odonian, or at least an aspiring one.

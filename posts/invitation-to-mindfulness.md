@@ -2,6 +2,7 @@
 date: 2023-09-24
 title: An Invitation to Mindfulness
 author: Jesper
+tags: personal
 ---
 
 If you are anything like me, you often crave for a bit of peace and clarity in your busy stressful life. Perhaps you often feel distracted by hundreds of things clamoring for your attention, and find it difficult to determine what is actually important. And maybe you also occasionally wonder what you are doing in this world, and what you could do to live a more fulfilling life.

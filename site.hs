@@ -285,8 +285,25 @@ listPage pat fieldName itemCtx =
 
 
 --------------------------------------------------------------------------------
+-- | Render the @tags@ metadata field (either a comma-separated string or a
+-- YAML list) as a set of light grey @#hashtag@ labels. The field is treated as
+-- absent when the item has no tags, so that @$if(tags)$@ behaves as expected.
+tagLabels :: Context a
+tagLabels = Context $ \key _ item ->
+    if key /= "tags"
+        then noResult $ "Tried field " ++ key
+        else do
+            tags' <- getTags (itemIdentifier item)
+            if null tags'
+                then noResult "No tags"
+                else return $ StringField $ unwords $ map renderTag tags'
+
+-- | A single tag, rendered as a @#hashtag@ label.
+renderTag :: String -> String
+renderTag tag = "<span class=\"tag\">#" ++ escapeHtml tag ++ "</span>"
+
 postCtx :: Context String
-postCtx = dateField "date" "%B %e, %Y" <> defaultContext
+postCtx = dateField "date" "%B %e, %Y" <> tagLabels <> defaultContext
 
 publicationCtx :: Context String
 publicationCtx = dateField "date" "%B %Y" <> defaultContext
@@ -301,6 +318,7 @@ reviewCtx =
     <> field "stars" (\item -> do
         score <- getMetadataField (itemIdentifier item) "score"
         return $ maybe "" (stars . readScore) score)
+    <> tagLabels
     <> defaultContext
 
 readScore :: String -> Int

@@ -4,6 +4,7 @@ author: "Anne-Laure Le Cunff"
 score: 3
 date: 2026-05-16
 goodreads: https://www.goodreads.com/book/show/214268997
+tags: book
 ---
 
 I liked the idea of this book much bettern than its actual contents. The main idea is to make field notes about your life, make a pact to run a small and time-bound experiment in your life, and reflect on the results to decide whether you want to keep doing it, make some changes, or put it on hold and try something else. It is solid and useful life advice, though it might be something you've seen before.

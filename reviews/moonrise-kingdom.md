@@ -3,6 +3,7 @@ title: "Moonrise Kingdom"
 score: 5
 date: 2025-12-31
 link: https://www.imdb.com/title/tt1748122/
+tags: movie
 ---
 
 I mostly knew Wes Anderson from his more well-known movie 'The Grand Budapest Hotel' which I found pretty good but not exceptional, which is why I was pleasantly surprised that Moonrise Kingdom was so much better on basically every level. It uses the same slightly surrealist and fourth-wall-breaking visual and narrative style as his other movies, but the story felt more grounded, the scenery more varied, and the characters much more memorable.

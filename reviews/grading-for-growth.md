@@ -4,6 +4,7 @@ author: "David  Clark"
 score: 4
 date: 2026-02-07
 goodreads: https://www.goodreads.com/book/show/125125680
+tags: book, teaching
 ---
 
 This book opens with an excellent argument for why traditional grading systems used at most universities suck, and then spends the rest of its pages explaining the what and why and how of alternative grading methods, specifically standards-based grading and specification grading. The whole picture is centered around the "four pillars of alternative grading", which are (1) clearly defined standards, (2) helpful feedback, (3) marks indicate progress towards meeting a standard, and (4) reassessment without penalty (but not without limitations).

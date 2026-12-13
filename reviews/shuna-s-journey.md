@@ -4,6 +4,7 @@ author: "Hayao Miyazaki"
 score: 4
 date: 2026-03-17
 goodreads: https://www.goodreads.com/book/show/60384799
+tags: comic
 ---
 
 It's just like a Miyazaki movie, except in book form with beautiful watercolor paintings.

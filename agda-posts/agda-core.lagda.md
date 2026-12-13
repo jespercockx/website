@@ -2,6 +2,7 @@
 date: 2024-05-11
 title: "Agda Core: The Dream and the Reality"
 author: Jesper
+tags: agda
 ---
 
 

@@ -4,6 +4,7 @@ author: "Thich Nhat Hanh"
 score: 4
 date: 2025-01-28
 goodreads: https://www.goodreads.com/book/show/418595
+tags: poetry
 ---
 
 "The river winds its way to the sea.  

@@ -4,6 +4,7 @@ author: "Kasley Killam"
 score: 3
 date: 2026-10-10
 goodreads: https://www.goodreads.com/book/show/198530975
+tags: book
 ---
 
 Objectively speaking, this is a well-written book on the very important topic of social health. Its main thesis is that we should view social connection as an integral part of our overall health that is just as important as physical health and mental health. The book also offers a range of advice and practical tips for improving social health in your personal life, your local community, and our institutions and governments.

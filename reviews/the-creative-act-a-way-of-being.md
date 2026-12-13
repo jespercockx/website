@@ -4,6 +4,7 @@ author: "Rick Rubin"
 score: 4
 date: 2024-04-25
 goodreads: https://www.goodreads.com/book/show/60965426
+tags: book
 ---
 
 "The universe is only as large as our perception of it. When we cultivate our awareness, we are expanding the universe."-- Rick Rubin

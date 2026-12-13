@@ -2,6 +2,7 @@
 title: An introduction to property-based testing with QuickCheck
 author: Jesper
 date: 2020-12-17
+tags: teaching
 ---
 
 In February, I will be teaching a new course on Functional Programming at TU

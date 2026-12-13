@@ -2,6 +2,7 @@
 date: 2018-05-03
 title: The Agda's New Sorts
 author: Jesper
+tags: agda
 ---
 
 In the last few weeks, Sandro Stucki has given a couple of excellent presentations on pure type systems (pts's) at the [initial types club](https://github.com/InitialTypes/Club) at Chalmers. Since I've been working on the implementation of Agda's sorts system, and the new implementation is closely based on the theory of pure type systems, I thought it would be interesting to talk a bit about the implementation of these concepts used by Agda. 

@@ -2,6 +2,7 @@
 date: 2019-10-21
 title: Hack your type theory with rewrite rules
 author: Jesper
+tags: agda
 ---
 
 This is the first in a series of three blog posts on rewrite rules in

@@ -4,6 +4,7 @@ author: "Ada Palmer"
 score: 4
 date: 2026-05-14
 goodreads: https://www.goodreads.com/book/show/215968557
+tags: book
 ---
 
 It took me two months, but I finally finished this monster of a book. It is vast and sprawling, touching upon many aspects great and small of the Renaissance and - at least as importantly - how people have interpreted and reimagined the Renaissance over time. It shows the philosophical, political, economical, religious, and _personal_ forces that gave rise to (in)famous figures like Michelangelo, Macchiavelli, and Lucrezia Borgia as well as much less well known figures. It asks big questions such as when modern atheism was born and whether the Black Death was the cause of a golden age. The sheer amount of information often gets overwhelming, but not once did it commit the sin of being boring.

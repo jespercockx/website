@@ -4,6 +4,7 @@ author: "Kate   Murphy"
 score: 2
 date: 2025-01-11
 goodreads: https://www.goodreads.com/book/show/45892276
+tags: book
 ---
 
 I started listening to (the audio version of) this book because I wanted to learn something about how to become a better listener and form deeper connections to people. Instead, I found a rather repetitive and shallow collection of restatements of the basic thesis of this book: listening is at least as important as speaking for having a good conversation, we are collectively getting worse at it, and it's causing major problems on personal and societal levels.

@@ -2,6 +2,7 @@
 title: "Mijn uitdaging voor jou in 2021: Doe zoveel goed als je kan"
 author: Jesper
 date: 2020-12-24
+tags: effective-altruism
 ---
 
 *(This post is also available in [English](challenge-for-2021.html).)*

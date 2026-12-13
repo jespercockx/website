@@ -3,6 +3,7 @@ title: "Clearer Thinking"
 score: 5
 date: 2025-12-31
 link: https://podcast.clearerthinking.org/
+tags: podcast
 ---
 
 Clearer Thinking has been consistently one of my most listened-to podcasts for several years now. The topics discussed range from psychology and economics to politics, climate change, AI, philosophy and many more topics. Apart from the excellent guests they manage to find on a weekly basis, the main highlight of the podcast is the host Spencer Greenberg, who always manages to ask unexpected and challenging questions yet always does so with openness and compassion.

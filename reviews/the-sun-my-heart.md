@@ -4,6 +4,7 @@ author: "Thich Nhat Hanh"
 score: 4
 date: 2025-05-02
 goodreads: https://www.goodreads.com/book/show/974773
+tags: book
 ---
 
 This is yet another little gem of a book by Thich Nhat Hanh. If you are not already familiar with his work from other books like The Miracle of Mindfulness and Peace is Every Step, then I'd recommend starting there. If you've read those already, then you'll know if this is for you.

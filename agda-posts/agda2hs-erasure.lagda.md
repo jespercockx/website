@@ -2,6 +2,7 @@
 date: 2024-07-30
 title: On erasure annotations and agda2hs
 author: Jesper
+tags: agda
 ---
 
 

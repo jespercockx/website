@@ -4,6 +4,7 @@ author: "Elif Shafak"
 score: 5
 date: 2025-10-14
 goodreads: https://www.goodreads.com/book/show/202468422
+tags: book, fiction
 ---
 
 This was a harrowing and truly exceptional read. It is a story of three people - a boy growing up in poverty in Victorian London, a Yezidi girl living on the shore of the Tigris in 2014, and a woman in 2018 London who studies hydrology and carries a heavy past. Their stories seem almost unconnected but they intertwine into a narrative that is full of symbolism and parallels. The book is also full of historical details that are extremely well researched and add more layers of realism and depth to the story.

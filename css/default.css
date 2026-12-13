@@ -24,6 +24,7 @@
   --ink:          #111;
   --ink-soft:     #555;
   --ink-muted:    #6f6f6f;
+  --ink-faint:    #9b9b9b;
   --line:         #d9d9d9;
   --footer-bg:    #343434;
   --footer-ink:   #eee;
@@ -157,6 +158,14 @@ main .date {
   font-size: var(--fs-sm);
   font-style: italic;
   color: var(--ink-muted);
+}
+
+/* Tags ("#agda") shown on posts and at the end of the overview lists. */
+.tag {
+  font-style: normal;
+  font-weight: 400;
+  font-size: var(--fs-sm);
+  color: var(--ink-faint);
 }
 
 /* RSS feed icons shown next to headings */

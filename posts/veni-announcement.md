@@ -2,6 +2,7 @@
 date: 2020-11-11
 title: "NWO Veni Grant on A Trustworthy and Extensible Core Language for Agda"
 author: Jesper
+tags: agda, academia
 ---
 
 I'm very glad and humbled to announce that I received an NWO Veni

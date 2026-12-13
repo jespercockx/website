@@ -4,6 +4,7 @@ author: "Brandon Sanderson"
 score: 3
 date: 2025-07-02
 goodreads: https://www.goodreads.com/book/show/60531406
+tags: book, fiction
 ---
 
 I quite liked reading this. The story is a fun romp, the characters are interesting and each have their own little story line, the setting and the magic system are pretty novel. So why only three stars?

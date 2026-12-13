@@ -2,6 +2,7 @@
 date: 2019-10-30
 title: Rewriting type theory
 author: Jesper
+tags: agda
 ---
 
 <p hidden>

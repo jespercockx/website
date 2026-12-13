@@ -2,6 +2,7 @@
 date: 2022-10-04
 title: Don't worry (about writing Haskell), be happy (writing Agda instead)!
 author: Jesper
+tags: agda
 ---
 
 

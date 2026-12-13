@@ -2,6 +2,7 @@
 date: 2024-06-30
 title: A love letter to TTRPGs
 author: Jesper
+tags: ttrpg
 ---
 
 While I mentioned my passion for tabletop role-playing games (TTRPGs) a [few](https://jesper.cx/posts/being-autistic.html) [times](https://jesper.cx/posts/ten-thinkers.html) before on this blog, I never dedicated a proper post to them. Let's fix that!

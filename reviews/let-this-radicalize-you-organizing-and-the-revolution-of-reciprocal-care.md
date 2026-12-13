@@ -4,6 +4,7 @@ author: "Kelly Hayes"
 score: 4
 date: 2024-04-26
 goodreads: https://www.goodreads.com/book/show/61187307
+tags: book
 ---
 
 "Let this radicalize you, rather than lead you to despair."

@@ -4,6 +4,7 @@ author: "Simon Jimenez"
 score: 5
 date: 2024-11-23
 goodreads: https://www.goodreads.com/book/show/55868456
+tags: book, fiction
 ---
 
 Some words to describe this book: brutal, daring, bloody, intimate, 

@@ -4,6 +4,7 @@ author: "Thich Nhat Hanh"
 score: 3
 date: 2026-01-31
 goodreads: https://www.goodreads.com/book/show/62239907
+tags: book
 ---
 
 "Although someone is a layperson it does not stop them from making a significant contribution to the transformation and liberation of living beings."

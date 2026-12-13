@@ -4,6 +4,7 @@ author: "David Whyte"
 score: 5
 date: 2025-05-21
 goodreads: https://www.goodreads.com/book/show/24108839
+tags: book
 ---
 
 In this book, David Whyte takes a list of ordinary words and reframes each of them in a short and deeply insightful lyrical essay. Somehow these words have some magic to them that makes you feel seen and, indeed, consoled. I don't know how to properly do justice to this book, so perhaps the easiest is to let Whyte's words speak for themselves:

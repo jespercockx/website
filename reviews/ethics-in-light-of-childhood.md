@@ -4,6 +4,7 @@ author: "John Wall"
 score: 4
 date: 2024-08-14
 goodreads: https://www.goodreads.com/book/show/8450060
+tags: book
 ---
 
 "History has often denied full moral thinking capabilities in women, minorities, the poor, the colonized, and most other human groups. Today, however, those most likely to be thought incapable of moral thought are children. What if, however, childhood taught us to think about ethical thinking in a more expansively human way?"

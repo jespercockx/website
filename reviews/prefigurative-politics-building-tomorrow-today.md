@@ -4,6 +4,7 @@ author: "Paul Raekstad"
 score: 5
 date: 2025-08-22
 goodreads: https://www.goodreads.com/book/show/46046478
+tags: book
 ---
 
 <blockquote>"The only way for people to sufficiently develop their powers for new forms of free, equal, and democratic organization is by practicing doing so."</blockquote>

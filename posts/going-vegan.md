@@ -2,6 +2,7 @@
 title: "Going Vegan, or How I Ran All Out Of Excuses"
 author: Jesper
 date: 2026-01-03
+tags: personal
 ---
 
 It's been clear to me for a while now that our diet can have a big impact on climate change. Up until 2019, I consequently called myself a "flexitarian" and tried to avoid eating meat as long as doing so was not too inconvenient to myself or the people around me. That was until the 2019 EUTypes Summer School on Types for Programming and Verification in Ohrid (Macedonia), where the vegetarian options were truly appalling. Here I was in great admiration of the small number of brave and persistent vegetarians who bravely endured and kept improvising to find something edible. I realized that I could have a similar influence on other people, and this inspired me to take the next step and declare myself a vegetarian and stop eating meat and fish altogether.

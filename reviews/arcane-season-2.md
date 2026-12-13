@@ -3,6 +3,7 @@ title: "Arcane"
 score: 5
 date: 2025-12-31
 link: https://www.netflix.com/title/81435684
+tags: series
 ---
 
 Let me recommend you one of the genuinely spectacularly animated, emotionally drenching, and narratively satisfying series out there. Unfortunately, I've heard of several people who skipped it because it's a video game adaptation, but there's really no need to know *anything* about League of Legends to enjoy this series (and in fact it's probably better if you don't).

@@ -2,6 +2,7 @@
 date: 2024-01-01
 title: Ten improvements to Agda's implementation
 author: Jesper
+tags: agda
 ---
 
 Happy 2024! I have (foolishly) resolved to write one blog post per month in this new year, so expect more frequent and less polished posts in the coming year. To give myself a head start, here is the first of twelve blog posts.

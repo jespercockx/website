@@ -1,7 +1,7 @@
 <ul>
     $for(reviews)$
         <li>
-            <a href="$url$">$title$</a>$if(author)$ by $author$$endif$$if(score)$ - $stars$$endif$ ($date$)
+            <a href="$url$">$title$</a>$if(author)$ by $author$$endif$$if(score)$ - $stars$$endif$ ($date$)$if(tags)$ <span class="tags">$tags$</span>$endif$
         </li>
     $endfor$
 </ul>

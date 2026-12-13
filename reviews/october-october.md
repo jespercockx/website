@@ -4,6 +4,7 @@ author: "Katya Balen"
 score: 5
 date: 2026-10-24
 goodreads: https://www.goodreads.com/book/show/55012382
+tags: book, fiction
 ---
 
 This story wraps itself around you as a cozy blanket before shattering your heart in a thousand pieces and painstakingly putting them together again in a larger whole. The story reminded me of the Hilda animated series and the Captain Fantastic movie and Momo by Michael Ende and The Final Year by Matt Goodfellow and it is so so beautiful. 

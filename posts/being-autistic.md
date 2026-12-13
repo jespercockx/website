@@ -2,6 +2,7 @@
 date: 2023-04-22
 title: I'm Autistic, and that's okay
 author: Jesper
+tags: personal
 ---
 
 I don't expect this will be a surprise to people who know me, but at
