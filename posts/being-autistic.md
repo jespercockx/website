@@ -102,7 +102,7 @@ recommend you go read the book (here is a link to the [local bookstore
 in The Hague where I bought
 it](https://www.devriesvanstockum.nl/unmasking-autism-devon-price-9781800960541.html)),
 and, if you feel comfortable, feel free to share your stories with me
-on Mastodon ([@agdakx@types.pl](https://types.pl/@agdakx) or
+on Mastodon ([@jesper@agda.club](https://agda.club/@jesper)) or
 [@dregntael@dice.camp](https://dice.camp/@dregntael)) or send me a
 private message.
 

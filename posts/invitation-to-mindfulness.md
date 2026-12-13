@@ -4,7 +4,7 @@ title: An Invitation to Mindfulness
 author: Jesper
 ---
 
-If you are anything like me, you often crave for a bit of peace and clarity in your busy stressful life. Perhaps you often feel distracted by hundreds of things clamoring for your attention, and find it difficult to determine what is actually important. And maybe you also occasionally wonder what you are doing in this world, and what you could do to live a more fulfilling life. 
+If you are anything like me, you often crave for a bit of peace and clarity in your busy stressful life. Perhaps you often feel distracted by hundreds of things clamoring for your attention, and find it difficult to determine what is actually important. And maybe you also occasionally wonder what you are doing in this world, and what you could do to live a more fulfilling life.
 
 There is one thing that has helped me with all of these questions, perhaps more than all other hacks and advice I've read combined. You've heard of it already, it is called mindfulness. Yet while the word is pretty well-known, I see many people who could benefit from mindfulness but currently do not because they do not know where to start, or because they tried it and had a bad experience, or they just do not see the point.
 
@@ -12,7 +12,7 @@ Today I am here to tell you that for me and many others, mindfulness is indeed a
 
 So what *is* mindfulness, really? It is many different things to many different people, which makes it difficult to define. But if I had to try, I would define mindfulness as *the practice of paying close attention to your experiences, without making any judgement about them*. It is not a difficult thing to do, and yet we usually go through our lives paying attention to nothing and judging everything. If you can simply *stop doing that* for a couple of minutes, you are practicing mindfulness.
 
-Practicing mindfulness is not complicated: the easiest way is to sit down somewhere quiet, close your eyes, and pay close attention to your breath or any other sensation or feeling. Then just observe what happens in your body and your thoughts and your environment, without wanting to change anything about them. That's really it, there is nothing else to it, and yet it can transform your life. 
+Practicing mindfulness is not complicated: the easiest way is to sit down somewhere quiet, close your eyes, and pay close attention to your breath or any other sensation or feeling. Then just observe what happens in your body and your thoughts and your environment, without wanting to change anything about them. That's really it, there is nothing else to it, and yet it can transform your life.
 
 When you repeat this practice often enough, eventually you might start to notice more and subtler forms of experience. These experiences do not suddenly appear, but by practicing you become able to notice them more often. Eventually, you will notice the wrong ideas that we all have and that lie at the root of our confusion, and you will be able to transform them or dissolve them entirely.
 
@@ -87,4 +87,4 @@ Finally, let me point you to some resources for the practice of mindfulness that
 
 From time to time, someone will (re)discover their own way of practicing mindfulness and loudly shout that they have found the True Path to Happiness. Some of these that I've noticed so far: [focusing](https://www.goodreads.com/book/show/408265.The_Power_of_Focusing), [unmasking](https://www.goodreads.com/book/show/58537365-unmasking-autism), [self-love](https://www.lesswrong.com/posts/BfTW9jmDzujYkhjAb/you-are-probably-underestimating-how-good-self-love-can-be), [meta-cognitive therapy](https://podcast.clearerthinking.org/episode/173/pia-callesen-using-metacognitive-therapy-to-break-the-habit-of-rumination/), [authentic relating](https://www.authrev.org/what-is-authentic-relating), [gratitude journaling](https://www.lesswrong.com/posts/xYnnRmMmGRAwZoY25/for-happiness-keep-a-gratitude-journal), and [immersive journaling games](https://cannibalhalflinggaming.com/2023/07/15/the-ink-that-bleeds-review-an-immersive-dive-into-immersive-journaling/). If you find the framing of mindfulness as meditation not working for you, one of these might be a better fit.
 
-As always, feel free to send any comments about this blog post to me via [email](mailto:jesper@sikanda.be) or to [@agdakx@types.pl](https://types.pl/@agdakx).
+As always, feel free to send any comments about this blog post to me via [email](mailto:jesper@sikanda.be) or to [@jesper@agda.club](https://agda.club/@jesper).

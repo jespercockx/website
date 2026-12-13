@@ -465,5 +465,5 @@ examples and learn of the design and implementation of `agda2hs`, you
 can take a look at our recent [paper at the Haskell
 Symposium](https://dl.acm.org/doi/pdf/10.1145/3546189.3549920).
 And if you have any comments or suggestions about this post, you can
-always send them to me on [Mastodon](https://types.pl/agdakx) or via
+always send them to me on [the Fediverse](https://agda.club/@jesper) or via
 [email](mailto:jesper@sikanda.be).
