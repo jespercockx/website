@@ -1,6 +1,7 @@
 --------------------------------------------------------------------------------
 {-# LANGUAGE OverloadedStrings #-}
 
+import           Control.Exception (IOException, catch, throwIO)
 import           Control.Monad
 
 import           Data.List
@@ -12,6 +13,7 @@ import           System.Directory
 import           System.Exit
 import           System.FilePath
 import           System.IO (hPutStrLn, stderr)
+import           System.IO.Error (isAlreadyInUseError)
 import           System.Process
 
 import           Text.Pandoc.Options
@@ -25,7 +27,22 @@ main :: IO ()
 main = do
   E.setLocaleEncoding E.utf8
   processAgdaPosts
-  hakyllMain
+  hakyllMain `catch` handleHakyllError
+
+-- | Give a friendly message for the most likely startup failure: the preview
+-- port is already taken by another @site watch@/@site server@ (or @just watch@).
+handleHakyllError :: IOException -> IO ()
+handleHakyllError e
+  | isAlreadyInUseError e || "already in use" `isInfixOf` msg
+                          || "resource busy"  `isInfixOf` msg = do
+      hPutStrLn stderr ""
+      hPutStrLn stderr "error: the preview port is already in use."
+      hPutStrLn stderr "Another preview is probably still running (site watch, site server, or just watch)."
+      hPutStrLn stderr "Stop it, or choose another port, e.g.: site watch --port 8001"
+      exitFailure
+  | otherwise = throwIO e
+  where
+    msg = show e
 
 hakyllMain :: IO ()
 hakyllMain = hakyll $ do

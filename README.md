@@ -40,12 +40,18 @@ nixpkgs snapshot.
 
 ## How the build stays fast
 
-`site.hs` runs Agda before Hakyll, but only when a `.lagda.md` file is newer
-than the stamp left by the previous run. Agda writes to a staging directory and
-only changed files are copied into `_agda`, so unchanged output keeps its
-timestamp and Hakyll's cache is not invalidated. A no-op build therefore does
-almost nothing, and editing one post only rebuilds that post and the pages that
-list it.
+The expensive part is Agda, and `site.hs` only re-runs it when a `.lagda.md`
+file is newer than the stamp left by the previous run. (Agda output is written
+to a staging directory and copied over only when it actually changed, so the
+generated files stay stable.)
+
+Hakyll then rebuilds `_site/` from scratch on every `just build`. That is
+deliberate: Hakyll's incremental store only records what has been compiled, so
+if files ever vanish from `_site/` an incremental build will not recreate them
+(which shows up as a site with no styling). A clean build guarantees a complete
+`_site/` and only takes a couple of seconds, since Agda is cached separately.
+
+If you ever see missing output, `just clean && just build` always fixes it.
 
 ## Deploying
 

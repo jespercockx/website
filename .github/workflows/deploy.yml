@@ -29,14 +29,18 @@ jobs:
           ghc-version: '9.10.3'
           cabal-version: '3.14.2.0'
 
-      - name: Cache cabal store, Hakyll cache, and Agda interfaces
+      # Deliberately no `_cache`: Hakyll's store only records what has been
+      # compiled, so restoring it without the matching `_site` output makes
+      # Hakyll skip regenerating files that were never restored (silently
+      # dropping assets like css/ and images/). A full Hakyll build is only a
+      # couple of seconds, and the expensive Agda step is cached separately.
+      - name: Cache cabal store and Agda interfaces
         uses: actions/cache@v4
         with:
           path: |
             ~/.cabal/store
             ~/.cabal/packages
             dist-newstyle
-            _cache
             _agda
             agda-posts/*.agdai
           key: ${{ runner.os }}-site-${{ hashFiles('Website.cabal', 'site.hs') }}
