@@ -1,0 +1,10 @@
+---
+title: My talks
+---
+
+$for(talks)$
+  <p>
+    $date$. <i>$title$</i>. $description$$if(slides)$ (<a href="$slides$">slides</a>)$endif$$if(video)$ (<a href="$video$">video</a>)$endif$.
+  </p>
+$endfor$
+

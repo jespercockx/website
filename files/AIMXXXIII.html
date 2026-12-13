@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="generator" content="pandoc">
+  <meta name="author" content="Jesper Cockx">
+  <meta name="dcterms.date" content="2020-10-13">
+  <title>Agda Core</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/3.9.2/css/reset.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/3.9.2/css/reveal.css">
+  <style>
+      code{white-space: pre-wrap;}
+      span.smallcaps{font-variant: small-caps;}
+      span.underline{text-decoration: underline;}
+      div.column{display: inline-block; vertical-align: top; width: 50%;}
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/3.9.2/css/theme/black.css" id="theme">
+  <link rel="stylesheet" href="Agda.css"/>
+  <link rel="stylesheet" href="theme.css"/>
+  <!-- Printing and PDF exports -->
+  <script>
+    var link = document.createElement( 'link' );
+    link.rel = 'stylesheet';
+    link.type = 'text/css';
+    link.href = window.location.search.match( /print-pdf/gi ) ? 'https://cdnjs.cloudflare.com/ajax/libs/reveal.js/3.9.2/css/print/pdf.css' : 'https://cdnjs.cloudflare.com/ajax/libs/reveal.js/3.9.2/css/print/paper.css';
+    document.getElementsByTagName( 'head' )[0].appendChild( link );
+  </script>
+  <!--[if lt IE 9]>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/3.9.2/lib/js/html5shiv.js"></script>
+  <![endif]-->
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide">
+  <h1 class="title">Agda Core</h1>
+  <p class="subtitle">Where do we come from and where do we go?</p>
+  <p class="author">Jesper Cockx</p>
+  <p class="date">13 October 2020</p>
+</section>
+
+<section id="january-2020" class="slide level2">
+<h2>January 2020</h2>
+<p><img data-src="Veni.png" style="width:70.0%" /></p>
+</section>
+<section id="september-2020" class="slide level2">
+<h2>September 2020</h2>
+<p><img data-src="Veni-talk.png" style="width:70.0%" /></p>
+</section>
+<section id="currently" class="slide level2">
+<h2>Currently</h2>
+<p><img data-src="sokka.jpg" /></p>
+</section>
+<section><section id="core-language-was-da" class="title-slide slide level1"><h1>Core language, wa’s da?</h1></section><section id="a-question-of-trust" class="slide level2">
+<h2>A question of trust</h2>
+<p>Agda’s type checker checks correctness of our programs and proofs…</p>
+<div class="fragment">
+<p>…but who checks the checker?</p>
+</div>
+</section><section id="criteria-of-a-core-language" class="slide level2">
+<h2>Criteria of a core language</h2>
+<ul>
+<li>Small</li>
+<li>Formally defined</li>
+<li>Most/all of surface language can be translated</li>
+<li>Independent checker</li>
+<li>Unreadable syntax (?)</li>
+</ul>
+</section><section id="reasons-to-want-a-core-language" class="slide level2">
+<h2>Reasons to want a core language</h2>
+<ul>
+<li>Minimizing trusted code base</li>
+<li>Enabling theoretical study</li>
+<li>Intermediate language for compiler optimization</li>
+<li>As an interface for reflection</li>
+<li>Interoperability with other languages</li>
+</ul>
+</section><section id="reasons-to-not-want-a-core-language" class="slide level2">
+<h2>Reasons to <strong>NOT</strong> want a core language</h2>
+<ul>
+<li>Makes it harder to implement certain new features</li>
+<li>Errors in core language can be incomprehensible</li>
+<li>Performance overhead of encoding vs direct implementation</li>
+</ul>
+</section></section>
+<section><section id="where-do-we-come-from" class="title-slide slide level1"><h1>Where do we come from?</h1></section><section id="current-syntax-representations" class="slide level2">
+<h2>Current syntax representations:</h2>
+<ul>
+<li>Internal syntax</li>
+<li>Reflected syntax</li>
+<li>Treeless syntax</li>
+</ul>
+</section><section id="internal-syntax" class="slide level2">
+<h2>Internal syntax</h2>
+<p><img data-src="Internal.png" /></p>
+<ul>
+<li>internal double-checker <code>CheckInternal</code>!</li>
+</ul>
+<div class="fragment">
+<p>BUT: does not cover datatypes and pattern matching</p>
+</div>
+</section><section id="reflected-syntax" class="slide level2">
+<h2>Reflected syntax</h2>
+<p><img data-src="Reflected.png" /></p>
+<ul>
+<li>embedded in Agda!</li>
+</ul>
+<div class="fragment">
+<p>BUT: no formally defined type system</p>
+</div>
+</section><section id="treeless-syntax" class="slide level2">
+<h2>Treeless syntax</h2>
+<p><img data-src="Treeless.png" /></p>
+<p>Nice for doing optimizations</p>
+<div class="fragment">
+<p>BUT: impossible to implement a type checker</p>
+</div>
+</section><section id="the-agda-spec" class="slide level2">
+<h2>The Agda spec</h2>
+<figure>
+<img data-src="Spec.png" alt="" /><figcaption>https://github.com/agda/agda-spec/</figcaption>
+</figure>
+</section><section id="metacoq" class="slide level2">
+<h2>MetaCoq</h2>
+<ul>
+<li>A formalization of Coq in Coq
+<ul>
+<li>Quoting library Template-Coq</li>
+<li>Standard metatheory for PCuIC</li>
+<li><code>MetaCoq SafeCheck</code>, a safe-by-construction typechecker</li>
+<li>Verified Erasure to untyped lambda calculus</li>
+</ul></li>
+<li>No good story yet for termination, eta-equality, and irrelevance</li>
+</ul>
+</section><section id="pisigma-dependent-types-without-the-sugar-2010" class="slide level2">
+<h2>PiSigma: dependent types without the sugar (2010)</h2>
+<ul>
+<li>A small core language designed for Agda</li>
+<li>Boxed terms to control unfolding</li>
+<li>Potential issues
+<ul>
+<li><code>Type : Type</code></li>
+<li>No support for general indexed datatypes (no propositional equality!)</li>
+<li>Very nontrivial notion of alpha-equality</li>
+</ul></li>
+</ul>
+</section></section>
+<section><section id="where-do-we-go" class="title-slide slide level1"><h1>Where do we go?</h1></section><section id="agda-core" class="slide level2">
+<h2>Agda Core</h2>
+<p>My goal: develop a core language for Agda that:</p>
+<ul>
+<li>Is embedded in Agda itself</li>
+<li>Has a correct-by-construction typechecker</li>
+<li>Can be connected to the main typechecker</li>
+<li>Covers all basic features of Agda:
+<ul>
+<li>Inductive datatypes and records</li>
+<li>Dependent pattern matching</li>
+<li>Eta equality for functions and records</li>
+<li>Universe levels</li>
+</ul></li>
+<li>Can easily be extended with new features</li>
+</ul>
+</section><section id="features-that-could-be-added-later" class="slide level2">
+<h2>Features that could be added later</h2>
+<ul>
+<li>Module system</li>
+<li>Termination checking / sized types</li>
+<li>Coinduction</li>
+<li>Irrelevance</li>
+<li>Cubical primitives</li>
+<li>Rewrite rules</li>
+</ul>
+</section><section id="challenge-1-level-of-encoding" class="slide level2">
+<h2>Challenge 1: level of encoding</h2>
+<p>The more features can be encoded, the smaller the core language can be…</p>
+<div class="fragment">
+<p>… but the more complex the elaboration and the harder to understand the core code!</p>
+</div>
+<div class="fragment">
+<ul>
+<li>Inductive families: direct support or encoding?</li>
+<li>Pattern matching: clauses/case trees/eliminators?</li>
+<li>Implicit or explicit conversion rule?</li>
+</ul>
+</div>
+</section><section id="challenge-2-syntax-representation" class="slide level2">
+<h2>Challenge 2: syntax representation</h2>
+<ul>
+<li>Spine form? Do we allow let-bindings?</li>
+<li>Case trees as part of syntax?</li>
+<li>Substitution: explicit or implicit?</li>
+<li>Scoping and typing: intrinsic vs extrinsic vs mixed?</li>
+</ul>
+</section><section id="challenge-3-extensibility" class="slide level2">
+<h2>Challenge 3: extensibility</h2>
+<p>How to ensure new features can be added without rewriting Agda Core from scratch?</p>
+</section><section id="lets-go-on-to-the-core" class="slide level2">
+<h2>Let’s go on to the core!</h2>
+<p><img data-src="journey.webp" style="width:50.0%" /></p>
+</section><section id="references" class="slide level2">
+<h2>References</h2>
+<ul>
+<li>Agda spec: <a href="https://github.com/agda/agda-spec">https://github.com/agda/agda-spec</a></li>
+<li>MetaCoq: <a href="https://metacoq.github.io/">https://metacoq.github.io/</a></li>
+<li>PiSigma: <a href="https://www.cs.nott.ac.uk/~psztxa/publ/pisigma-new.pdf">https://www.cs.nott.ac.uk/~psztxa/publ/pisigma-new.pdf</a></li>
+</ul>
+</section></section>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/3.9.2/js/reveal.js"></script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://github.com/hakimel/reveal.js#configuration
+      Reveal.initialize({
+        // Display controls in the bottom right corner
+        controls: false,
+        // Push each slide change to the browser history
+        history: true,
+        // Vertical centering of slides
+        center: false,
+        // Transition style
+        transition: 'linear', // none/fade/slide/convex/concave/zoom
+        math: {
+          mathjax: 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.2/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // Optional reveal.js plugins
+        dependencies: [
+          { src: 'https://cdnjs.cloudflare.com/ajax/libs/reveal.js/3.9.2/lib/js/classList.js', condition: function() { return !document.body.classList; } },
+          { src: 'https://cdnjs.cloudflare.com/ajax/libs/reveal.js/3.9.2/plugin/zoom-js/zoom.js', async: true },
+          { src: 'https://cdnjs.cloudflare.com/ajax/libs/reveal.js/3.9.2/plugin/math/math.js', async: true },
+          { src: 'https://cdnjs.cloudflare.com/ajax/libs/reveal.js/3.9.2/plugin/notes/notes.js', async: true }
+        ]
+      });
+    </script>
+    </body>
+</html>

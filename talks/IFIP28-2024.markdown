@@ -1,0 +1,6 @@
+---
+date: 2024-04-23
+title: 'Agda Core: The Dream and the Reality'
+description: Talk at the IFIP WG2.8 meeting
+slides: /files/IFIP28-2024.html
+---

@@ -15,6 +15,7 @@ import           Hakyll.Web.Pandoc.Biblio
 import           System.Directory
 import           System.Exit
 import           System.FilePath
+import           System.IO (hPutStrLn, stderr)
 import           System.Process
 
 import           Text.Pandoc.Options
@@ -31,6 +32,12 @@ main = do
 
 hakyllMain :: IO ()
 hakyllMain = hakyll $ (>>)<*>id $ do
+
+    let getPosts = do
+          plainPosts <- loadAll "posts/*"
+          agdaPosts  <- loadAll $ fromString (agdaOutputDir </> "*.md")
+          recentFirst $ plainPosts ++ agdaPosts
+
     match "images/*" $ do
         route   idRoute
         compile copyFileCompiler
@@ -56,6 +63,7 @@ hakyllMain = hakyll $ (>>)<*>id $ do
         compile $ getResourceBody
             >>= myPandocCompiler
             >>= loadAndApplyTemplate "templates/post.html"    postCtx
+            >>= saveSnapshot "content"
             >>= loadAndApplyTemplate "templates/default.html" postCtx
             >>= relativizeUrls
 
@@ -66,6 +74,7 @@ hakyllMain = hakyll $ (>>)<*>id $ do
         compile $ getResourceBody
             >>= myPandocCompiler
             >>= loadAndApplyTemplate "templates/post.html"    postCtx
+            >>= saveSnapshot "content"
             >>= loadAndApplyTemplate "templates/default.html" postCtx
             >>= relativizeUrls
 
@@ -97,10 +106,8 @@ hakyllMain = hakyll $ (>>)<*>id $ do
       route idRoute
       compile $ do
         publications <- recentFirst =<< loadAll "publications/*"
-        talks        <- recentFirst =<< loadAll "talks/*"
         let publicationsCtx = mconcat
               [ listField "publications" publicationCtx (return publications)
-              , listField "talks"        publicationCtx (return talks)
               , defaultContext
               ]
         getResourceBody
@@ -108,12 +115,23 @@ hakyllMain = hakyll $ (>>)<*>id $ do
           >>= loadAndApplyTemplate "templates/default.html" defaultContext
           >>= relativizeUrls
 
-    match "index.html" $ do
+    match "talks.html" $ do
       route idRoute
       compile $ do
-        plainPosts <- loadAll "posts/*"
-        agdaPosts  <- loadAll $ fromString (agdaOutputDir </> "*.md")
-        posts      <- recentFirst $ plainPosts ++ agdaPosts
+        talks        <- recentFirst =<< loadAll "talks/*"
+        let publicationsCtx = mconcat
+              [ listField "talks"        publicationCtx (return talks)
+              , defaultContext
+              ]
+        getResourceBody
+          >>= applyAsTemplate publicationsCtx
+          >>= loadAndApplyTemplate "templates/default.html" defaultContext
+          >>= relativizeUrls
+
+    match "blog.html" $ do
+      route idRoute
+      compile $ do
+        posts <- getPosts
         let indexContext = mconcat
               [ listField "posts" postCtx (return posts)
               , defaultContext
@@ -122,6 +140,33 @@ hakyllMain = hakyll $ (>>)<*>id $ do
           >>= applyAsTemplate indexContext
           >>= loadAndApplyTemplate "templates/default.html" defaultContext
           >>= relativizeUrls
+
+    match "index.html" $ do
+      route idRoute
+      compile $ do
+        posts <- take 3 <$> getPosts
+        let indexContext = mconcat
+              [ listField "posts" postCtx (return posts)
+              , defaultContext
+              ]
+        getResourceBody
+          >>= applyAsTemplate indexContext
+          >>= loadAndApplyTemplate "templates/default.html" defaultContext
+          >>= relativizeUrls
+
+    create ["rss.xml"] $ do
+      route idRoute
+      compile $ do
+        let feedCtx = postCtx `mappend` bodyField "description"
+        posts <- getPosts
+        renderRss myFeedConfiguration feedCtx posts
+
+    create ["atom.xml"] $ do
+      route idRoute
+      compile $ do
+        let feedCtx = postCtx `mappend` bodyField "description"
+        posts <- getPosts
+        renderAtom myFeedConfiguration feedCtx posts
 
     match "templates/*" $ compile templateCompiler
 
@@ -139,16 +184,33 @@ publicationCtx =
 
 myPandocCompiler :: Item String -> Compiler (Item String)
 myPandocCompiler mdBody = do
-    writePandoc <$> readPandocWith ropt mdBody
+    writePandocWith wopt <$> readPandocWith ropt mdBody
 
   where
     ropt = defaultHakyllReaderOptions
-            { readerExtensions = enableExtension Ext_tex_math_dollars
-                               $ enableExtension Ext_tex_math_double_backslash
+            { readerExtensions = disableExtension Ext_tex_math_dollars
+                               $ enableExtension Ext_tex_math_single_backslash
                                $ enableExtension Ext_latex_macros
                                $ enableExtension Ext_lists_without_preceding_blankline
                                $ readerExtensions defaultHakyllReaderOptions
             }
+
+    wopt = defaultHakyllWriterOptions
+            { writerExtensions = disableExtension Ext_tex_math_dollars
+                               $ writerExtensions defaultHakyllWriterOptions
+            , writerMathMethod = MathJax ""
+            }
+
+
+--------------------------------------------------------------------------------
+myFeedConfiguration :: FeedConfiguration
+myFeedConfiguration = FeedConfiguration
+    { feedTitle       = "Jesper Cockx's Blog"
+    , feedDescription = "My blog on everything Agda, dependent types, and life"
+    , feedAuthorName  = "Jesper Cockx"
+    , feedAuthorEmail = "jesper@sikanda.be"
+    , feedRoot        = "https://jesper.sikanda.be"
+    }
 
 
 --------------------------------------------------------------------------------
@@ -179,10 +241,11 @@ processAgdaPosts = do
 
 processAgdaPost :: FilePath -> IO ()
 processAgdaPost agdaFile = do
-  exitCode <- readProcessWithExitCode agdaCommand (agdaOptions agdaFile) mempty
+  (exitCode, out, err) <- readProcessWithExitCode agdaCommand (agdaOptions agdaFile) mempty
   case exitCode of
-    (ExitFailure _ , err , _) -> do
-      putStrLn $ "Failed to process " ++ agdaFile
-      putStrLn err
-    (ExitSuccess   , out , _) -> do
-      putStrLn out
+    ExitFailure _ -> do
+      hPutStrLn stderr $ "Failed to process " ++ agdaFile
+      hPutStrLn stderr out
+      hPutStrLn stderr err
+      exitWith exitCode
+    ExitSuccess -> return ()

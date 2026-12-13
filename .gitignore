@@ -12,6 +12,7 @@ _agda
 _cache
 _site
 dist
+dist-newstyle
 cabal.sandbox.config
 .cabal-sandbox
 deploy_website.sh

@@ -1,0 +1,7 @@
+---
+date: 2021-07-23
+title: 'The quest for modular confluence of rewrite rules in type theory'
+description: 'Invited talk at the 10st International Workshop on Confluence (online)'
+slides: /files/IWC2021.pdf
+video: https://youtu.be/9Ly-qEA0-IE
+---

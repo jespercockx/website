@@ -1,0 +1,60 @@
+\(
+
+<p>\)</p>
+<p>This is the second in a series of three blog posts on rewrite rules in Agda. If you haven’t already, you can read the first post <a href="hack-your-type-theory.html">here</a>. In that post, I gave several examples of how you can use rewrite rules in Agda to make your life easier and experiment with new extensions to type theory. This post will go into the nitty-gritty details of how to rewrite rules work <em>in general</em>.</p>
+<p>Instead of starting with a full-fledged language like Agda, we will first describe a small core language with a powerful rewriting machinery. In the next step, we will extend it with other features that you are used to from Agda, such as datatypes, record types with eta-equality, implicit arguments and metavariables, universe level polymorphism, …</p>
+<h2 id="a-minimal-core">A minimal core</h2>
+<p>Without further ado, let’s define our core rewriting type theory.</p>
+<h4 id="term-syntax">Term syntax</h4>
+\[
+
+<p>\]</p>
+<h4 id="contexts">Contexts</h4>
+\[
+
+<p>\]</p>
+<h4 id="declarations">Declarations</h4>
+\[
+
+<p>\]</p>
+<h4 id="patterns">Patterns</h4>
+<p>Patterns \(p,q\) share their syntax with regular terms. To start with, we only allow patterns consisting of applications of function symbols \(; {p}\) and unapplied variables \(x\). This allows us for example to declare rewrite rules like \(; x;  x\) and \(; x; (; y)  ; (x + y)\).</p>
+<h3 id="checking-rewrite-rule-validity">Checking rewrite rule validity</h3>
+<ul>
+<li>well-typedness of LHS and RHS</li>
+<li>all variables in Γ are bound exactly once</li>
+<li>(optional) LHS does not reduce (it’s possible to go without this check but then the rewrite rule will likely never fire)</li>
+</ul>
+<h3 id="applying-rewrite-rules-during-reduction">Applying rewrite rules during reduction</h3>
+<p>When reducing a term, we make sure to <em>first</em> reduce any β-redexes (in the Agda implementation, there is no way to even represent a β-redex, so they are always reduced away eagerly). Once we reach a β-whnf <code>f us</code>, we look all the rewrite rules of <code>f</code> to see if any of them apply. The matching algorithm is <strong>lazy</strong>: it will only reduce an argument if it is matched against</p>
+<h2 id="non-linearity-and-non-patterns">Non-linearity and non-patterns</h2>
+<p>We need to do conversion checking to see if the rewrite rule applies!</p>
+<h2 id="higher-order-matching-on-lambda-and-pi">Higher-order matching on lambda and pi</h2>
+<h2 id="datatypes-and-rewriting-of-constructors">Datatypes and rewriting of constructors</h2>
+<ul>
+<li>no rewriting of datatype constructors (https://github.com/agda/agda/issues/3846)</li>
+<li>rewrite rule on constructor needs to be <em>fully general</em> in the parameters (since parameters are not stored).</li>
+</ul>
+<p>https://github.com/agda/agda/issues/3211 https://github.com/agda/agda/issues/3538 (still open)</p>
+<h2 id="record-types-and-eta-equality">Record types and eta-equality</h2>
+<p>In order to respect eta equality for record types, we need to do <em>type-directed</em> matching!</p>
+<p>https://github.com/agda/agda/issues/2979 https://github.com/agda/agda/issues/3335</p>
+<h2 id="irrelevance-and-prop">Irrelevance and Prop</h2>
+<p>There are two aspects:</p>
+<ul>
+<li><p>For non-linearity and non-patterns, we need to check conversion in a type-directed way, since two elements of a type in <code>Prop</code> are always equal.</p></li>
+<li><p>For matching, we never want to fail matching because of an irrelevant argument (or one in <code>Prop</code>). However, we still want to bind a variable in an irrelevant position, as this enables us to use it on the right-hand side of the rewrite rule. So the only valid patterns in an irrelevant position are either a variable pattern <code>x ys</code> (where <code>ys</code> are all locally bound variables) or a wildcard <code>_</code>.</p></li>
+</ul>
+<p>https://github.com/agda/agda/issues/2300 https://github.com/agda/agda/issues/3525</p>
+<h2 id="metavariables-and-constraint-solving">Metavariables and constraint solving</h2>
+<p>To do proper constraint solving, we need to know when a reduction is <em>blocked</em> on a particular metavariable. With overlapping rewrite rules, it is possible to be blocked on a <em>set</em> of metavariables.</p>
+<p>For higher-order matching, we need to check whether a particular variable occurs freely in the body of a lambda or pi. When metavariables are involved, it could be that the answer to this question is inconclusive (see https://github.com/agda/agda/issues/1663). So we need to extend the free variable check with a third possible outcome which returns the set of metavariables that the occurrence of the free variable depends on.</p>
+<p>Likewise, when a rewrite rule with non-linear patterns or non-patterns is blocked on the conversion check because of an unsolved metavariable, we need to know what metavariable is causing the problem (https://github.com/agda/agda/issues/1987, https://github.com/agda/agda/issues/2302). Currently, the Agda implementation uses only an approximation (i.e. the first metavariable it encounters) but in theory it would not be too hard to return this information directly from the conversion checker.</p>
+<p>We also need to keep track of which symbols are <em>constructor-like</em>, since this is important for pruning. For example, assume the constraint solver is working on an equation <code>_X == _Y (f x)</code>, note that the metavariable <code>_X</code> cannot depend on the variable <code>x</code>. In this situation, the constraint solver will attempt to <em>prune</em> the dependency of <code>_Y</code> on <code>_X</code>. If <code>f</code> is a regular postulate that is not involved with any rewrite rules, there is no way that <code>_Y</code> could depend on <code>f x</code> without depending on <code>x</code>. However, if there is a rewrite rule in which <code>f</code> plays the role of a constructor – say a rule <code>∀ y. g (f y) --&gt; true</code> – then <code>_Y := λ y → g y</code> (and <code>_X := true</code>) is a valid solution where <code>_Y</code> does depend on its argument, so we should <strong>not</strong> prune it away.</p>
+<h2 id="parametrized-modules-and-where-blocks">Parametrized modules and <code>where</code> blocks</h2>
+<p>https://github.com/agda/agda/issues/1652</p>
+<p>When declaring a rewrite rule inside a parametrized module, the module parameters are treated as rigid symbols (i.e. the same as a postulate or a constructor). So a rewrite rule <code>f A --&gt; B</code> where <code>A</code> is a module parameter will <em>only</em> apply when <code>f</code> is applied to exactly the module parameter <code>A</code>. However, once the module is closed all rewrite rules are generalized over the module parameters, so <code>f X</code> will rewrite to <code>B[X/A]</code> for any value of <code>X</code>.</p>
+<h2 id="universe-level-polymorphism">Universe level polymorphism</h2>
+<p>We want to extend the pattern syntax with new patterns <code>Set p</code> and <code>Prop p</code> (https://github.com/agda/agda/issues/4020).</p>
+<p>We do not want to match against <code>lsuc</code> or <code>_⊔_</code> (https://github.com/agda/agda/issues/2090, https://github.com/agda/agda/issues/2299) because of the complex equational structure on levels (which would warrant a separate blog post).</p>
+<p>However, we do want to be able to bind universe levels somewhere, in particular for pi types (https://github.com/agda/agda/issues/3971).</p>

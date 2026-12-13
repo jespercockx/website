@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="generator" content="pandoc">
+  <meta name="author" content="Jesper Cockx, Nicolas Tabareau, and Théo Winterhalter">
+  <meta name="dcterms.date" content="2020-07-15">
+  <title>Rewriting Type Theory</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/3.8.0/css/reset.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/3.8.0/css/reveal.css">
+  <style>
+      code{white-space: pre-wrap;}
+      span.smallcaps{font-variant: small-caps;}
+      span.underline{text-decoration: underline;}
+      div.column{display: inline-block; vertical-align: top; width: 50%;}
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/3.8.0/css/theme/black.css" id="theme">
+  <link rel="stylesheet" href="Agda.css"/>
+  <link rel="stylesheet" href="theme.css"/>
+  <!-- Printing and PDF exports -->
+  <script>
+    var link = document.createElement( 'link' );
+    link.rel = 'stylesheet';
+    link.type = 'text/css';
+    link.href = window.location.search.match( /print-pdf/gi ) ? 'https://cdnjs.cloudflare.com/ajax/libs/reveal.js/3.8.0/css/print/pdf.css' : 'https://cdnjs.cloudflare.com/ajax/libs/reveal.js/3.8.0/css/print/paper.css';
+    document.getElementsByTagName( 'head' )[0].appendChild( link );
+  </script>
+  <!--[if lt IE 9]>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/3.8.0/lib/js/html5shiv.js"></script>
+  <![endif]-->
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide">
+  <h1 class="title">Rewriting Type Theory</h1>
+  <p class="subtitle">ICMS 2020 in Braunschweig / Online</p>
+  <p class="author"><strong>Jesper Cockx</strong>, Nicolas Tabareau, and Théo Winterhalter</p>
+  <p class="date">15 July 2020</p>
+</section>
+
+<section><section id="introduction" class="title-slide slide level1"><h1>Introduction</h1></section><section id="extending-martin-löf-type-theory" class="slide level2">
+<h2>Extending Martin-Löf Type Theory</h2>
+<ul>
+<li>Formation rules: <span class="math inline">\(\quad\)</span> <code>Bool : Type</code> . . .</li>
+<li>Introduction rules: <span class="math inline">\(\quad\)</span> <code>true false : Bool</code> . . .</li>
+<li>Elimination rules: <br> if <code>pt : P true</code> and <code>pf : P false</code> <br> then <code>if b then pt else pf : P b</code> . . .</li>
+<li>Computation rules: <br> <code>if true then pt else pf ↝ pt</code></li>
+</ul>
+</section><section id="restrictions-imposed-by-proof-assistants" class="slide level2">
+<h2>Restrictions imposed by proof assistants</h2>
+<ul>
+<li>Strict positivity</li>
+<li>Coverage of pattern matching</li>
+<li>Structural recursion</li>
+</ul>
+<p>Required to ensure soundness, type preservation, and effective typechecking!</p>
+</section><section id="drawing-outside-the-lines" class="slide level2">
+<h2>Drawing outside the lines</h2>
+<p>What if this is not enough?</p>
+<ul>
+<li>Option 1: use <code>postulate</code></li>
+<li>Option 2: hack the language</li>
+<li>Option 3: use a language with <em>rewrite rules</em></li>
+</ul>
+</section></section>
+<section><section id="rewrite-rules-in-agda" class="title-slide slide level1"><h1>Rewrite rules in Agda</h1></section><section id="using-rewrite-rules-in-three-simple-steps" class="slide level2">
+<h2>Using rewrite rules in three simple steps</h2>
+<pre class="Agda"><a id="942" class="Comment">-- 1. Enable rewriting and import primitives:</a>
+<a id="988" class="Symbol">{-#</a> <a id="992" class="Keyword">OPTIONS</a> <a id="1000" class="Pragma">--rewriting</a> <a id="1012" class="Symbol">#-}</a>
+<a id="1016" class="Keyword">open</a> <a id="1021" class="Keyword">import</a> <a id="1028" href="Agda.Primitive.html" class="Module">Agda.Primitive</a> <a id="1043" class="Keyword">renaming</a> <a id="1052" class="Symbol">(</a><a id="1053" href="Agda.Primitive.html#326" class="Primitive">Set</a> <a id="1057" class="Symbol">to</a> <a id="Primitive.Set"></a><a id="1060" href="slides.html#1060" class="Primitive">Type</a><a id="1064" class="Symbol">)</a>
+<a id="1066" class="Keyword">open</a> <a id="1071" class="Keyword">import</a> <a id="1078" href="Agda.Builtin.Equality.html" class="Module">Agda.Builtin.Equality</a> <a id="1100" class="Keyword">renaming</a> <a id="1109" class="Symbol">(</a><a id="1110" href="Agda.Builtin.Equality.html#151" class="Datatype Operator">_≡_</a> <a id="1114" class="Symbol">to</a> <a id="Builtin.Equality._≡_"></a><a id="1117" href="slides.html#1117" class="Datatype Operator">_==_</a><a id="1121" class="Symbol">)</a>
+<a id="1123" class="Keyword">open</a> <a id="1128" class="Keyword">import</a> <a id="1135" href="Agda.Builtin.Equality.Rewrite.html" class="Module">Agda.Builtin.Equality.Rewrite</a>
+
+<a id="1166" class="Comment">-- 2. Postulate some things:</a>
+<a id="1195" class="Keyword">postulate</a>
+  <a id="id"></a><a id="1207" href="slides.html#1207" class="Postulate">id</a> <a id="1210" class="Symbol">:</a> <a id="1212" class="Symbol">{</a><a id="1213" href="slides.html#1213" class="Bound">A</a> <a id="1215" class="Symbol">:</a> <a id="1217" href="Agda.Primitive.html#326" class="Primitive">Set</a><a id="1220" class="Symbol">}</a> <a id="1222" class="Symbol">→</a> <a id="1224" href="slides.html#1213" class="Bound">A</a> <a id="1226" class="Symbol">→</a> <a id="1228" href="slides.html#1213" class="Bound">A</a>
+  <a id="id-comp"></a><a id="1232" href="slides.html#1232" class="Postulate">id-comp</a> <a id="1240" class="Symbol">:</a> <a id="1242" class="Symbol">∀</a> <a id="1244" class="Symbol">{</a><a id="1245" href="slides.html#1245" class="Bound">A</a><a id="1246" class="Symbol">}</a> <a id="1248" class="Symbol">{</a><a id="1249" href="slides.html#1249" class="Bound">x</a> <a id="1251" class="Symbol">:</a> <a id="1253" href="slides.html#1245" class="Bound">A</a><a id="1254" class="Symbol">}</a> <a id="1256" class="Symbol">→</a> <a id="1258" href="slides.html#1207" class="Postulate">id</a> <a id="1261" href="slides.html#1249" class="Bound">x</a> <a id="1263" href="slides.html#1117" class="Datatype Operator">==</a> <a id="1266" href="slides.html#1249" class="Bound">x</a>
+
+<a id="1269" class="Comment">-- 3. Register the rewrite rule:</a>
+<a id="1302" class="Symbol">{-#</a> <a id="1306" class="Keyword">REWRITE</a> <a id="1314" href="slides.html#1232" class="Postulate">id-comp</a> <a id="1322" class="Symbol">#-}</a>
+</pre>
+</section><section id="hits-that-compute" class="slide level2">
+<h2>HITs that compute</h2>
+<!--
+<pre class="Agda"><a id="1366" class="Keyword">open</a> <a id="1371" class="Keyword">import</a> <a id="1378" href="Agda.Builtin.Sigma.html" class="Module">Agda.Builtin.Sigma</a>
+
+<a id="1398" class="Keyword">variable</a>
+  <a id="1409" href="slides.html#1409" class="Generalizable">ℓ</a> <a id="1411" href="slides.html#1411" class="Generalizable">ℓ′</a> <a id="1414" href="slides.html#1414" class="Generalizable">ℓ″</a> <a id="1417" class="Symbol">:</a> <a id="1419" href="Agda.Primitive.html#523" class="Postulate">Level</a>
+  <a id="1427" href="slides.html#1427" class="Generalizable">A</a> <a id="1429" href="slides.html#1429" class="Generalizable">B</a> <a id="1431" href="slides.html#1431" class="Generalizable">C</a> <a id="1433" class="Symbol">:</a> <a id="1435" href="slides.html#1060" class="Primitive">Type</a> <a id="1440" href="slides.html#1409" class="Generalizable">ℓ</a>
+  <a id="1444" href="slides.html#1444" class="Generalizable">x</a> <a id="1446" href="slides.html#1446" class="Generalizable">y</a> <a id="1448" href="slides.html#1448" class="Generalizable">z</a> <a id="1450" class="Symbol">:</a> <a id="1452" href="slides.html#1427" class="Generalizable">A</a>
+  <a id="1456" href="slides.html#1456" class="Generalizable">P</a> <a id="1458" href="slides.html#1458" class="Generalizable">Q</a> <a id="1460" class="Symbol">:</a> <a id="1462" href="slides.html#1427" class="Generalizable">A</a> <a id="1464" class="Symbol">→</a> <a id="1466" href="slides.html#1060" class="Primitive">Type</a> <a id="1471" href="slides.html#1409" class="Generalizable">ℓ</a>
+  <a id="1475" href="slides.html#1475" class="Generalizable">p</a> <a id="1477" href="slides.html#1477" class="Generalizable">q</a> <a id="1479" class="Symbol">:</a> <a id="1481" href="slides.html#1444" class="Generalizable">x</a> <a id="1483" href="slides.html#1117" class="Datatype Operator">==</a> <a id="1486" href="slides.html#1446" class="Generalizable">y</a>
+
+<a id="PathOver"></a><a id="1489" href="slides.html#1489" class="Function">PathOver</a> <a id="1498" class="Symbol">:</a> <a id="1500" class="Symbol">(</a><a id="1501" href="slides.html#1501" class="Bound">P</a> <a id="1503" class="Symbol">:</a> <a id="1505" href="slides.html#1427" class="Generalizable">A</a> <a id="1507" class="Symbol">→</a> <a id="1509" href="slides.html#1060" class="Primitive">Type</a> <a id="1514" href="slides.html#1409" class="Generalizable">ℓ</a><a id="1515" class="Symbol">)</a> <a id="1517" class="Symbol">(</a><a id="1518" href="slides.html#1518" class="Bound">p</a> <a id="1520" class="Symbol">:</a> <a id="1522" href="slides.html#1444" class="Generalizable">x</a> <a id="1524" href="slides.html#1117" class="Datatype Operator">==</a> <a id="1527" href="slides.html#1446" class="Generalizable">y</a><a id="1528" class="Symbol">)</a> <a id="1530" class="Symbol">(</a><a id="1531" href="slides.html#1531" class="Bound">u</a> <a id="1533" class="Symbol">:</a> <a id="1535" href="slides.html#1501" class="Bound">P</a> <a id="1537" href="slides.html#1444" class="Generalizable">x</a><a id="1538" class="Symbol">)</a> <a id="1540" class="Symbol">(</a><a id="1541" href="slides.html#1541" class="Bound">v</a> <a id="1543" class="Symbol">:</a> <a id="1545" href="slides.html#1501" class="Bound">P</a> <a id="1547" href="slides.html#1446" class="Generalizable">y</a><a id="1548" class="Symbol">)</a> <a id="1550" class="Symbol">→</a> <a id="1552" href="slides.html#1060" class="Primitive">Type</a> <a id="1557" href="slides.html#1409" class="Generalizable">ℓ</a>
+<a id="1559" href="slides.html#1489" class="Function">PathOver</a> <a id="1568" href="slides.html#1568" class="Bound">B</a> <a id="1570" href="Agda.Builtin.Equality.html#208" class="InductiveConstructor">refl</a> <a id="1575" href="slides.html#1575" class="Bound">u</a> <a id="1577" href="slides.html#1577" class="Bound">v</a> <a id="1579" class="Symbol">=</a> <a id="1581" class="Symbol">(</a><a id="1582" href="slides.html#1575" class="Bound">u</a> <a id="1584" href="slides.html#1117" class="Datatype Operator">==</a> <a id="1587" href="slides.html#1577" class="Bound">v</a><a id="1588" class="Symbol">)</a>
+
+<a id="1591" class="Keyword">infix</a> <a id="1597" class="Number">30</a> <a id="1600" href="slides.html#1489" class="Function">PathOver</a>
+<a id="1609" class="Keyword">syntax</a> <a id="1616" href="slides.html#1489" class="Function">PathOver</a> <a id="1625" class="Bound">B</a> <a id="1627" class="Bound">p</a> <a id="1629" class="Bound">u</a> <a id="1631" class="Bound">v</a> <a id="1633" class="Symbol">=</a>
+  <a id="1637" class="Bound">u</a> <a id="1639" class="Function">==</a> <a id="1642" class="Bound">v</a> <a id="1644" class="Function">[</a> <a id="1646" class="Bound">B</a> <a id="1648" class="Function">↓</a> <a id="1650" class="Bound">p</a> <a id="1652" class="Function">]</a>
+
+<a id="ap"></a><a id="1655" href="slides.html#1655" class="Function">ap</a> <a id="1658" class="Symbol">:</a> <a id="1660" class="Symbol">(</a><a id="1661" href="slides.html#1661" class="Bound">f</a> <a id="1663" class="Symbol">:</a> <a id="1665" href="slides.html#1427" class="Generalizable">A</a> <a id="1667" class="Symbol">→</a> <a id="1669" href="slides.html#1429" class="Generalizable">B</a><a id="1670" class="Symbol">)</a> <a id="1672" class="Symbol">(</a><a id="1673" href="slides.html#1673" class="Bound">p</a> <a id="1675" class="Symbol">:</a> <a id="1677" href="slides.html#1444" class="Generalizable">x</a> <a id="1679" href="slides.html#1117" class="Datatype Operator">==</a> <a id="1682" href="slides.html#1446" class="Generalizable">y</a><a id="1683" class="Symbol">)</a> <a id="1685" class="Symbol">→</a> <a id="1687" href="slides.html#1661" class="Bound">f</a> <a id="1689" href="slides.html#1444" class="Generalizable">x</a> <a id="1691" href="slides.html#1117" class="Datatype Operator">==</a> <a id="1694" href="slides.html#1661" class="Bound">f</a> <a id="1696" href="slides.html#1446" class="Generalizable">y</a>
+<a id="1698" href="slides.html#1655" class="Function">ap</a> <a id="1701" href="slides.html#1701" class="Bound">f</a> <a id="1703" href="Agda.Builtin.Equality.html#208" class="InductiveConstructor">refl</a> <a id="1708" class="Symbol">=</a> <a id="1710" href="Agda.Builtin.Equality.html#208" class="InductiveConstructor">refl</a>
+
+<a id="apd"></a><a id="1716" href="slides.html#1716" class="Function">apd</a> <a id="1720" class="Symbol">:</a> <a id="1722" class="Symbol">(</a><a id="1723" href="slides.html#1723" class="Bound">f</a> <a id="1725" class="Symbol">:</a> <a id="1727" class="Symbol">(</a><a id="1728" href="slides.html#1728" class="Bound">a</a> <a id="1730" class="Symbol">:</a> <a id="1732" href="slides.html#1427" class="Generalizable">A</a><a id="1733" class="Symbol">)</a> <a id="1735" class="Symbol">→</a> <a id="1737" href="slides.html#1456" class="Generalizable">P</a> <a id="1739" href="slides.html#1728" class="Bound">a</a><a id="1740" class="Symbol">)</a> <a id="1742" class="Symbol">(</a><a id="1743" href="slides.html#1743" class="Bound">p</a> <a id="1745" class="Symbol">:</a> <a id="1747" href="slides.html#1444" class="Generalizable">x</a> <a id="1749" href="slides.html#1117" class="Datatype Operator">==</a> <a id="1752" href="slides.html#1446" class="Generalizable">y</a><a id="1753" class="Symbol">)</a> <a id="1755" class="Symbol">→</a> <a id="1757" href="slides.html#1723" class="Bound">f</a> <a id="1759" href="slides.html#1444" class="Generalizable">x</a> <a id="1761" href="slides.html#1489" class="Function">==</a> <a id="1764" href="slides.html#1723" class="Bound">f</a> <a id="1766" href="slides.html#1446" class="Generalizable">y</a> <a id="1768" href="slides.html#1489" class="Function">[</a> <a id="1770" href="slides.html#1456" class="Generalizable">P</a> <a id="1772" href="slides.html#1489" class="Function">↓</a> <a id="1774" href="slides.html#1743" class="Bound">p</a> <a id="1776" href="slides.html#1489" class="Function">]</a>
+<a id="1778" href="slides.html#1716" class="Function">apd</a> <a id="1782" href="slides.html#1782" class="Bound">f</a> <a id="1784" href="Agda.Builtin.Equality.html#208" class="InductiveConstructor">refl</a> <a id="1789" class="Symbol">=</a> <a id="1791" href="Agda.Builtin.Equality.html#208" class="InductiveConstructor">refl</a>
+
+<a id="1797" class="Keyword">postulate</a> <a id="⋯"></a><a id="1807" href="slides.html#1807" class="Postulate">⋯</a> <a id="1809" class="Symbol">:</a> <a id="1811" href="slides.html#1427" class="Generalizable">A</a>
+</pre>-->
+<pre class="Agda"><a id="1827" class="Keyword">postulate</a>
+  <a id="S¹"></a><a id="1839" href="slides.html#1839" class="Postulate">S¹</a>   <a id="1844" class="Symbol">:</a> <a id="1846" href="slides.html#1060" class="Primitive">Type</a>
+  <a id="base"></a><a id="1853" href="slides.html#1853" class="Postulate">base</a> <a id="1858" class="Symbol">:</a> <a id="1860" href="slides.html#1839" class="Postulate">S¹</a>
+  <a id="loop"></a><a id="1865" href="slides.html#1865" class="Postulate">loop</a> <a id="1870" class="Symbol">:</a> <a id="1872" href="slides.html#1853" class="Postulate">base</a> <a id="1877" href="slides.html#1117" class="Datatype Operator">==</a> <a id="1880" href="slides.html#1853" class="Postulate">base</a>
+
+<a id="1886" class="Keyword">module</a> <a id="1893" href="slides.html#1893" class="Module">_</a> <a id="1895" class="Symbol">(</a><a id="1896" href="slides.html#1896" class="Bound">P</a> <a id="1898" class="Symbol">:</a> <a id="1900" href="slides.html#1839" class="Postulate">S¹</a> <a id="1903" class="Symbol">-&gt;</a> <a id="1906" href="Agda.Primitive.html#326" class="Primitive">Set</a><a id="1909" class="Symbol">)</a>
+         <a id="1920" class="Symbol">(</a><a id="1921" href="slides.html#1921" class="Bound">pbase</a> <a id="1927" class="Symbol">:</a> <a id="1929" href="slides.html#1896" class="Bound">P</a> <a id="1931" href="slides.html#1853" class="Postulate">base</a><a id="1935" class="Symbol">)</a>
+         <a id="1946" class="Symbol">(</a><a id="1947" href="slides.html#1947" class="Bound">ploop</a> <a id="1953" class="Symbol">:</a> <a id="1955" href="slides.html#1921" class="Bound">pbase</a> <a id="1961" href="slides.html#1489" class="Function">==</a> <a id="1964" href="slides.html#1921" class="Bound">pbase</a> <a id="1970" href="slides.html#1489" class="Function">[</a> <a id="1972" href="slides.html#1896" class="Bound">P</a> <a id="1974" href="slides.html#1489" class="Function">↓</a> <a id="1976" href="slides.html#1865" class="Postulate">loop</a> <a id="1981" href="slides.html#1489" class="Function">]</a><a id="1982" class="Symbol">)</a> <a id="1984" class="Keyword">where</a>
+
+  <a id="1993" class="Keyword">postulate</a>
+    <a id="2007" href="slides.html#2007" class="Postulate">elim-S¹</a> <a id="2015" class="Symbol">:</a> <a id="2017" class="Symbol">(</a><a id="2018" href="slides.html#2018" class="Bound">x</a> <a id="2020" class="Symbol">:</a> <a id="2022" href="slides.html#1839" class="Postulate">S¹</a><a id="2024" class="Symbol">)</a> <a id="2026" class="Symbol">-&gt;</a> <a id="2029" href="slides.html#1896" class="Bound">P</a> <a id="2031" href="slides.html#2018" class="Bound">x</a>
+    <a id="2037" href="slides.html#2037" class="Postulate">elim-S¹-base</a> <a id="2050" class="Symbol">:</a> <a id="2052" href="slides.html#2007" class="Postulate">elim-S¹</a> <a id="2060" href="slides.html#1853" class="Postulate">base</a> <a id="2065" href="slides.html#1117" class="Datatype Operator">==</a> <a id="2068" href="slides.html#1921" class="Bound">pbase</a>
+  <a id="2076" class="Symbol">{-#</a> <a id="2080" class="Keyword">REWRITE</a> <a id="2088" href="slides.html#2037" class="Postulate">elim-S¹-base</a> <a id="2101" class="Symbol">#-}</a>
+
+  <a id="2108" class="Keyword">postulate</a>
+    <a id="2122" href="slides.html#2122" class="Postulate">elim-S¹-loop</a> <a id="2135" class="Symbol">:</a> <a id="2137" href="slides.html#1716" class="Function">apd</a> <a id="2141" href="slides.html#2007" class="Postulate">elim-S¹</a> <a id="2149" href="slides.html#1865" class="Postulate">loop</a> <a id="2154" href="slides.html#1117" class="Datatype Operator">==</a> <a id="2157" href="slides.html#1947" class="Bound">ploop</a>
+  <a id="2165" class="Symbol">{-#</a> <a id="2169" class="Keyword">REWRITE</a> <a id="2177" href="slides.html#2122" class="Postulate">elim-S¹-loop</a> <a id="2190" class="Symbol">#-}</a>
+</pre>
+</section><section id="neutral-terms-that-compute" class="slide level2">
+<h2>Neutral terms that compute</h2>
+<pre class="Agda"><a id="2234" class="Keyword">data</a> <a id="Nat"></a><a id="2239" href="slides.html#2239" class="Datatype">Nat</a> <a id="2243" class="Symbol">:</a> <a id="2245" href="slides.html#1060" class="Primitive">Type</a> <a id="2250" class="Keyword">where</a>
+  <a id="Nat.zero"></a><a id="2258" href="slides.html#2258" class="InductiveConstructor">zero</a> <a id="2263" class="Symbol">:</a> <a id="2265" href="slides.html#2239" class="Datatype">Nat</a>
+  <a id="Nat.suc"></a><a id="2271" href="slides.html#2271" class="InductiveConstructor">suc</a>  <a id="2276" class="Symbol">:</a> <a id="2278" href="slides.html#2239" class="Datatype">Nat</a> <a id="2282" class="Symbol">→</a> <a id="2284" href="slides.html#2239" class="Datatype">Nat</a>
+
+<a id="_+_"></a><a id="2289" href="slides.html#2289" class="Function Operator">_+_</a> <a id="2293" class="Symbol">:</a> <a id="2295" href="slides.html#2239" class="Datatype">Nat</a> <a id="2299" class="Symbol">→</a> <a id="2301" href="slides.html#2239" class="Datatype">Nat</a> <a id="2305" class="Symbol">→</a> <a id="2307" href="slides.html#2239" class="Datatype">Nat</a>
+<a id="2311" href="slides.html#2258" class="InductiveConstructor">zero</a>    <a id="2319" href="slides.html#2289" class="Function Operator">+</a> <a id="2321" href="slides.html#2321" class="Bound">l</a> <a id="2323" class="Symbol">=</a> <a id="2325" href="slides.html#2321" class="Bound">l</a>
+<a id="2327" class="Symbol">(</a><a id="2328" href="slides.html#2271" class="InductiveConstructor">suc</a> <a id="2332" href="slides.html#2332" class="Bound">k</a><a id="2333" class="Symbol">)</a> <a id="2335" href="slides.html#2289" class="Function Operator">+</a> <a id="2337" href="slides.html#2337" class="Bound">l</a> <a id="2339" class="Symbol">=</a> <a id="2341" href="slides.html#2271" class="InductiveConstructor">suc</a> <a id="2345" class="Symbol">(</a><a id="2346" href="slides.html#2332" class="Bound">k</a> <a id="2348" href="slides.html#2289" class="Function Operator">+</a> <a id="2350" href="slides.html#2337" class="Bound">l</a><a id="2351" class="Symbol">)</a>
+
+<a id="plus-0"></a><a id="2354" href="slides.html#2354" class="Function">plus-0</a> <a id="2361" class="Symbol">:</a> <a id="2363" class="Symbol">∀</a> <a id="2365" href="slides.html#2365" class="Bound">k</a> <a id="2367" class="Symbol">→</a> <a id="2369" href="slides.html#2365" class="Bound">k</a> <a id="2371" href="slides.html#2289" class="Function Operator">+</a> <a id="2373" href="slides.html#2258" class="InductiveConstructor">zero</a> <a id="2378" href="slides.html#1117" class="Datatype Operator">==</a> <a id="2381" href="slides.html#2365" class="Bound">k</a>
+<a id="2383" href="slides.html#2354" class="Function">plus-0</a> <a id="2390" class="Symbol">=</a> <a id="2392" href="slides.html#1807" class="Postulate">⋯</a>
+<a id="2394" class="Symbol">{-#</a> <a id="2398" class="Keyword">REWRITE</a> <a id="2406" href="slides.html#2354" class="Function">plus-0</a> <a id="2413" class="Symbol">#-}</a>
+
+<a id="plus-suc"></a><a id="2418" href="slides.html#2418" class="Function">plus-suc</a> <a id="2427" class="Symbol">:</a> <a id="2429" class="Symbol">∀</a> <a id="2431" href="slides.html#2431" class="Bound">k</a> <a id="2433" href="slides.html#2433" class="Bound">l</a> <a id="2435" class="Symbol">→</a> <a id="2437" href="slides.html#2431" class="Bound">k</a> <a id="2439" href="slides.html#2289" class="Function Operator">+</a> <a id="2441" href="slides.html#2271" class="InductiveConstructor">suc</a> <a id="2445" href="slides.html#2433" class="Bound">l</a> <a id="2447" href="slides.html#1117" class="Datatype Operator">==</a> <a id="2450" href="slides.html#2271" class="InductiveConstructor">suc</a> <a id="2454" class="Symbol">(</a><a id="2455" href="slides.html#2431" class="Bound">k</a> <a id="2457" href="slides.html#2289" class="Function Operator">+</a> <a id="2459" href="slides.html#2433" class="Bound">l</a><a id="2460" class="Symbol">)</a>
+<a id="2462" href="slides.html#2418" class="Function">plus-suc</a> <a id="2471" class="Symbol">=</a> <a id="2473" href="slides.html#1807" class="Postulate">⋯</a>
+<a id="2475" class="Symbol">{-#</a> <a id="2479" class="Keyword">REWRITE</a> <a id="2487" href="slides.html#2418" class="Function">plus-suc</a> <a id="2496" class="Symbol">#-}</a>
+</pre>
+</section></section>
+<section><section id="taming-your-rewrite-rules" class="title-slide slide level1"><h1>Taming your rewrite rules</h1></section><section id="rewrite-rules-are-great-but-what-about" class="slide level2">
+<h2>Rewrite rules are great! But what about…</h2>
+<ul>
+<li>… logical soundness?</li>
+<li>… decidable typechecking?</li>
+<li>… type preservation?</li>
+</ul>
+</section><section id="logical-soundness" class="slide level2">
+<h2>Logical soundness</h2>
+<p>A rewrite rule <code>0 ↝ 1</code> breaks soundness!</p>
+<div class="fragment">
+<p>… but that’s no different from using <code>postulate</code>.</p>
+</div>
+<div class="fragment">
+<p><strong>Theorem.</strong> If all rewrite rules are provable, then soundness is preserved.</p>
+<p><em>Proof.</em> By translation to extensional type theory.</p>
+</div>
+</section><section id="termination" class="slide level2">
+<h2>Termination</h2>
+<p>A rewrite rule <code>loop ↝ loop</code> breaks termination!</p>
+<div class="fragment">
+<p>… but termination is not a critical property.</p>
+</div>
+<div class="fragment">
+<p><strong>Theorem.</strong> When the usual conversion algorithm terminates, its answer is still correct.</p>
+<p><em>Proof.</em> Computing the weak-head normal form preserves definitional equality.</p>
+</div>
+</section><section id="type-preservation" class="slide level2">
+<h2>Type preservation</h2>
+<p>A rewrite rule <code>true ↝ 42</code> breaks subject reduction…</p>
+<div class="fragment">
+<p>and this is actually a serious problem!</p>
+</div>
+<div class="fragment">
+<p>Three requirements to ensure subject reduction:</p>
+<ol type="1">
+<li>Rewrite rules should preserve typing</li>
+<li>No rewriting of type constructors</li>
+<li>Rewrite rules + β-reduction should be <em>confluent</em></li>
+</ol>
+</div>
+</section><section id="checking-confluence" class="slide level2">
+<h2>Checking confluence</h2>
+<p>Two problems:</p>
+<ul>
+<li>Checking local confluence is not enough</li>
+<li>Checking termination first is not possible</li>
+</ul>
+<p>⇒ standard criterion on critical pairs fails!</p>
+<div class="fragment">
+<p>We need a stronger property: the <em>triangle property</em> of parallel reduction as used by Tait and Martin-Löf</p>
+</div>
+</section><section id="the-triangle-property" class="slide level2">
+<h2>The triangle property</h2>
+<p>Parallel reduction <span class="math inline">\(⇛\)</span> reduces all redexes in one step:</p>
+<p><span class="math display">\[↝ \ ⊆\  ⇛\ ⊆\ ↝^*\]</span></p>
+<p><strong>Triangle property:</strong> each <span class="math inline">\(t\)</span> has a <em>best reduct</em> <span class="math inline">\(ρ(t)\)</span></p>
+<iframe src="triangle.png" width="350" height="300" frameBorder="0">
+</iframe>
+</section><section id="checking-confluence-with-the-triangle-property" class="slide level2">
+<h2>Checking confluence with the triangle property</h2>
+<iframe src="confluence.png" width="360" height="210" frameBorder="0">
+</iframe>
+<div class="fragment">
+<p>The <code>--confluence-check</code> flag in Agda:</p>
+<ul>
+<li>2.6.1: <em>local</em> confluence using critical pairs</li>
+<li>2.6.2: <em>global</em> confluence using triangle property</li>
+</ul>
+</div>
+</section></section>
+<section><section id="conclusion" class="title-slide slide level1"><h1>Conclusion</h1></section><section id="further-reading" class="slide level2">
+<h2>Further reading</h2>
+<ul>
+<li>Agda documentation: <br> <a href="https://agda.readthedocs.io/en/v2.6.1/language/rewriting.html">agda.readthedocs.io</a></li>
+<li>Paper on rewriting in Agda: <br> <a href="https://jesper.sikanda.be/files/type-theory-unchained-draft-2020-05-20.pdf">jesper.sikanda.be/publications.html</a></li>
+<li>Formalization in MetaCoq (work in progress): <br> <a href="https://github.com/TheoWinterhalter/template-coq/tree/rewrite-rules">https://github.com/TheoWinterhalter/template-coq/</a></li>
+</ul>
+</section><section id="go-forth-and-rewrite" class="slide level2">
+<h2>Go forth and rewrite!</h2>
+</section></section>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/3.8.0/js/reveal.js"></script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://github.com/hakimel/reveal.js#configuration
+      Reveal.initialize({
+        // Display controls in the bottom right corner
+        controls: true,
+        // Push each slide change to the browser history
+        history: true,
+        // Vertical centering of slides
+        center: false,
+        // Transition style
+        transition: 'linear', // none/fade/slide/convex/concave/zoom
+        math: {
+          mathjax: 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.2/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // Optional reveal.js plugins
+        dependencies: [
+          { src: 'https://cdnjs.cloudflare.com/ajax/libs/reveal.js/3.8.0/lib/js/classList.js', condition: function() { return !document.body.classList; } },
+          { src: 'https://cdnjs.cloudflare.com/ajax/libs/reveal.js/3.8.0/plugin/zoom-js/zoom.js', async: true },
+          { src: 'https://cdnjs.cloudflare.com/ajax/libs/reveal.js/3.8.0/plugin/math/math.js', async: true },
+          { src: 'https://cdnjs.cloudflare.com/ajax/libs/reveal.js/3.8.0/plugin/notes/notes.js', async: true }
+        ]
+      });
+    </script>
+    </body>
+</html>

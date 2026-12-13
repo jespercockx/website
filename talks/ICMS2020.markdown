@@ -1,0 +1,6 @@
+---
+date: 2020-07-15
+title: 'Rewriting Type Theory'
+description: Talk at the UF session of ICMS 2020
+slides: /files/ICMS2020.html
+---

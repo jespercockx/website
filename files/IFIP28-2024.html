@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="generator" content="pandoc">
+  <meta name="author" content="Jesper Cockx">
+  <title>Agda Core:  The Dream and  the Reality</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="https://unpkg.com/reveal.js@^4//dist/reset.css">
+  <link rel="stylesheet" href="https://unpkg.com/reveal.js@^4//dist/reveal.css">
+  <style>
+    .reveal .sourceCode {  /* see #7635 */
+      overflow: visible;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="https://unpkg.com/reveal.js@^4//dist/theme/black.css" id="theme">
+  <link rel="stylesheet" href="theme.css"/>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide">
+  <h1 class="title">Agda Core:<br> The Dream and <br>the Reality</h1>
+  <p class="subtitle">Talk at the IFIP 2.8 meeting in Utrecht</p>
+  <p class="author">Jesper Cockx</p>
+  <p class="date">22-26 April 2024</p>
+</section>
+
+<section>
+<section id="introduction" class="title-slide slide level1">
+<h1>Introduction</h1>
+
+</section>
+<section id="a-question-of-trust" class="slide level2">
+<h2>A question of trust</h2>
+<p>Our type checkers check correctness of our programs and proofs…</p>
+<div class="fragment">
+<p>…but who checks the checker?</p>
+</div>
+</section>
+<section id="agda-core" class="slide level2">
+<h2>Agda Core</h2>
+<p>This talk is about my attempts to build <strong>Agda
+Core</strong>:</p>
+<ul>
+<li>A formally specified <strong>core language</strong></li>
+<li>A correct-by-construction <strong>type checker</strong> for it</li>
+<li>A <strong>backend</strong> connecting Agda Core to Agda</li>
+</ul>
+</section>
+<section id="talk-overview" class="slide level2">
+<h2>Talk overview</h2>
+<ul>
+<li><strong>The dream</strong> <br> What is the goal of Agda Core?
+<br></li>
+<li><strong>The reality</strong> <br> What are the obstacles and
+challenges in implementing it? <br></li>
+</ul>
+</section></section>
+<section>
+<section id="agda-core-the-dream" class="title-slide slide level1">
+<h1>Agda Core:<br> The Dream</h1>
+
+</section>
+<section id="why-a-core-language" class="slide level2">
+<h2>Why a core language?</h2>
+<ul>
+<li>To minimize the <strong>trusted code base</strong></li>
+<li>To enable <strong>theoretical study</strong></li>
+<li>As an intermediate language for <strong>optimizations</strong></li>
+<li>As an interface for <strong>reflection</strong></li>
+<li>For <strong>interoperability</strong> with other languages</li>
+<li>…</li>
+</ul>
+</section>
+<section id="criteria-for-a-core-language" class="slide level2">
+<h2>Criteria for a core language</h2>
+<ul>
+<li>Small and readable implementation</li>
+<li>Formally specified static and dynamic semantics</li>
+<li>Support for all surface features through elaboration</li>
+<li>Ideally: formal metatheory with a soundness proof</li>
+</ul>
+</section>
+<section id="agda-core-goals" class="slide level2">
+<h2>Agda Core goals</h2>
+<p><strong>Goal.</strong> a core language for Agda that…</p>
+<ul>
+<li>Is implemented in Agda itself</li>
+<li>Has a correct-by-construction typechecker that can double-check the
+output of Agda</li>
+<li>Covers all basic features of Agda:
+<ul>
+<li>Inductive datatypes and records</li>
+<li>Dependent pattern matching</li>
+<li>Eta equality for functions and records</li>
+<li>Universe levels</li>
+</ul></li>
+<li>Can easily be extended with new features</li>
+</ul>
+</section>
+<section id="a-spectrum-of-core-languages" class="slide level2">
+<h2>A spectrum of core languages</h2>
+<p>Agda Core is…</p>
+<ul>
+<li><strong>More</strong> than a reference type checker: formal
+specification of semantics + type checker that produces derivations</li>
+<li><strong>Less</strong> than a fully formal metatheory: no proofs of
+confluence, subject reduction, canonicity, or consistency</li>
+</ul>
+</section>
+<section id="main-parts-of-the-implementation" class="slide level2">
+<h2>Main parts of the implementation</h2>
+<ul>
+<li>A scope library for well-scoped names</li>
+<li>A syntax with dependent functions + universes + simple datatypes +
+global definitions</li>
+<li>An abstract machine for reduction</li>
+<li>Extrinsic typing and conversion rules</li>
+<li>Correct-by-construction type and conversion checkers</li>
+</ul>
+</section>
+<section id="well-scoped-syntax-of-agda-core" class="slide level2">
+<h2>Well-scoped syntax of Agda Core</h2>
+<p><img data-src="Syntax.png" style="width:100.0%" /></p>
+</section>
+<section id="implementation-decisions" class="slide level2">
+<h2>Implementation decisions</h2>
+<ul>
+<li>Extensive use of <strong>erasure annotations</strong></li>
+<li><strong>Extraction</strong> of simple and readable Haskell
+typechecker through <code>agda2hs</code></li>
+<li>Eventually: connection to main Agda implementation as a
+<strong>backend</strong></li>
+</ul>
+</section></section>
+<section>
+<section id="agda-core-the-reality" class="title-slide slide level1">
+<h1>Agda Core:<br> The Reality</h1>
+
+</section>
+<section id="four-design-challenges" class="slide level2">
+<h2>Four design challenges</h2>
+<ol type="1">
+<li>Substitution vs let-bindings</li>
+<li>Typed vs untyped conversion</li>
+<li>Checking vs inferring case expressions</li>
+<li>Minimal vs invariant-rich syntax</li>
+</ol>
+</section>
+<section id="substitution-vs-let" class="slide level2">
+<h2>1. Substitution vs let</h2>
+<p>We define reduction using an <em>abstract machine</em>:</p>
+<ol type="1">
+<li>An <strong>environment</strong> of shared terms</li>
+<li>A <strong>focus</strong> term currently being evaluated</li>
+<li>A <strong>stack</strong> of frames to continue evaluating later</li>
+</ol>
+<p><img data-src="State.png" style="width:70.0%" /></p>
+</section>
+<section id="substitution-vs-let-1" class="slide level2">
+<h2>1. Substitution vs let</h2>
+<p>Ways to convert a machine state back into a term:</p>
+<ol type="1">
+<li><strong>Substitution</strong>: duplicates terms! (*)</li>
+<li><strong><code>let</code>-bindings</strong>: retains unused
+terms!</li>
+<li>Retaining the environment everywhere?</li>
+</ol>
+<p><img data-src="envToSubst.png" style="width:100.0%" /></p>
+</section>
+<section id="typed-vs-untyped-conversion" class="slide level2">
+<h2>2. Typed vs untyped conversion</h2>
+<p>Agda uses <strong>typed conversion</strong> for a few features:</p>
+<ul>
+<li>Eta-equality for functions</li>
+<li>Eta-equality for record types
+<ul>
+<li>In particular: eta-equality for the <em>unit type</em></li>
+</ul></li>
+<li>Definitional proof irrelevant <code>Prop</code> universe</li>
+</ul>
+</section>
+<section id="typed-vs-untyped-conversion-1" class="slide level2">
+<h2>2. Typed vs untyped conversion</h2>
+<p><img data-src="Conv.png" style="width:100.0%" /></p>
+</section>
+<section id="typed-vs-untyped-conversion-2" class="slide level2">
+<h2>2. Typed vs untyped conversion</h2>
+<p>How can we allow for comparing types at different sorts (e.g. domain
+of pi type)?</p>
+<ul>
+<li>A typed conversion judgement
+<ul>
+<li>always need to compare sorts of types first</li>
+</ul></li>
+<li>An untyped conversion judgement
+<ul>
+<li>do eta-expansion in the elaborator?</li>
+<li>do eta-expansion in the conversion <em>checker</em>? (*)</li>
+</ul></li>
+<li>Two conversion judgements: a typed one for terms and an untyped one
+for types</li>
+</ul>
+</section>
+<section id="checking-vs-inferring-case-expressions"
+class="slide level2">
+<h2>3. Checking vs inferring case expressions</h2>
+<p>In Agda Core, pattern matching is represented as an
+<strong>elimination</strong>:</p>
+<p><img data-src="Elim.png" style="width:100.0%" /></p>
+<p>We’d like to use <code>case</code> without typing annotations, but
+that does not fit cleanly in a bidirectional discipline!</p>
+</section>
+<section id="checking-vs-inferring-case-expressions-1"
+class="slide level2">
+<h2>3. Checking vs inferring case expressions</h2>
+<p>Possible solutions:</p>
+<ul>
+<li>Require a type annotation on each <code>case</code> (*)</li>
+<li>Model only definition-level pattern matching</li>
+<li>Only allow case on a variable</li>
+</ul>
+</section>
+<section id="minimal-vs-invariant-rich-syntax" class="slide level2">
+<h2>4. Minimal vs invariant-rich syntax</h2>
+<p>Data/record types are represented with as a <code>Def</code>, so
+checking a constructor application requires:</p>
+<ul>
+<li>checking if the given type is a datatype</li>
+<li>extracting its parameters and indices</li>
+</ul>
+</section>
+<section id="minimal-vs-invariant-rich-syntax-1" class="slide level2">
+<h2>4. Minimal vs invariant-rich syntax</h2>
+<p><img data-src="checkCon.png" style="width:80.0%" /></p>
+</section>
+<section id="minimal-vs-invariant-rich-syntax-2" class="slide level2">
+<h2>4. Minimal vs invariant-rich syntax</h2>
+<p>This would be much cleaner with a dedicated syntax constructor for
+datatypes!</p>
+<p>Is simplifying the type checker worth adding extra complexity to the
+syntax?</p>
+</section></section>
+<section>
+<section id="conclusions" class="title-slide slide level1">
+<h1>Conclusions</h1>
+
+</section>
+<section id="agda-core-overambitious" class="slide level2">
+<h2>Agda Core: overambitious …</h2>
+<p>This took much more time than initially planned:</p>
+<ul>
+<li>Experimenting with different scope representations</li>
+<li>Fixing bugs and adding features <code>agda2hs</code></li>
+<li>Figuring out how to deal with non-termination</li>
+<li>Developing techniques to work with erasure</li>
+<li>Working around particularities of Agda’s internals</li>
+</ul>
+<p>… and it’s still far from being finished!</p>
+</section>
+<section id="or-exactly-right" class="slide level2">
+<h2>… or exactly right?</h2>
+<p>These challenges suggest a research question:</p>
+<p><strong>What are best practices for designing and implementing
+correct-by-construction type checkers?</strong></p>
+<p>Let’s go and find out!</p>
+</section>
+<section id="section" class="slide level2">
+<h2></h2>
+<p><img data-src="upwards.gif" style="width:50.0%" /></p>
+<p><strong><strong>Time for questions!</strong></strong></p>
+</section></section>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/reveal.js@^4//dist/reveal.js"></script>
+
+  <!-- reveal.js plugins -->
+  <script src="https://unpkg.com/reveal.js@^4//plugin/notes/notes.js"></script>
+  <script src="https://unpkg.com/reveal.js@^4//plugin/search/search.js"></script>
+  <script src="https://unpkg.com/reveal.js@^4//plugin/zoom/zoom.js"></script>
+  <script src="https://unpkg.com/reveal.js@^4//plugin/math/math.js"></script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: true,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'bottom-right',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: false,
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: false,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'default',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: true,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'linear',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'fade',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    </body>
+</html>

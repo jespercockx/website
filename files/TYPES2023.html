@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="generator" content="pandoc">
+  <meta name="author" content="Jesper Cockx">
+  <meta name="dcterms.date" content="2023-06-14">
+  <title>Operations on Syntax Should Not Inspect Their Scope (…Or Should They?)</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="https://unpkg.com/reveal.js@4.3.1/dist/reset.css">
+  <link rel="stylesheet" href="https://unpkg.com/reveal.js@4.3.1/dist/reveal.css">
+  <style>
+    .reveal .sourceCode {  /* see #7635 */
+      overflow: visible;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: 1;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="https://unpkg.com/reveal.js@4.3.1/dist/theme/black.css" id="theme">
+  <link rel="stylesheet" href="Agda.css"/>
+  <link rel="stylesheet" href="theme.css"/>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide">
+  <h1 class="title">Operations on Syntax Should Not Inspect Their Scope
+(…Or Should They?)</h1>
+  <p class="subtitle">TYPES 2023 in Valencia</p>
+  <p class="author">Jesper Cockx</p>
+  <p class="date">14 June 2023</p>
+</section>
+
+<section>
+<section id="motivation" class="title-slide slide level1">
+<h1>Motivation</h1>
+
+</section>
+<section id="problem-agda-has-bugs" class="slide level2">
+<h2>Problem: Agda has bugs</h2>
+<p>Agda is ~100 KLOC of Haskell, not all of it is correct. [citation
+needed]</p>
+<p>Since 2007, there have been 65 bugs that broke consistency in some
+way.</p>
+<p>Many of them come from (interactions between) experimental features,
+but this is still not ideal.</p>
+</section>
+<section id="solution-agda-core" class="slide level2">
+<h2>Solution: Agda Core</h2>
+<p>We want:</p>
+<ul>
+<li>A small <em>core language</em> for Agda</li>
+<li>A <em>formal definition</em> of its typing rules</li>
+<li>A correct-by-construction <em>type checker</em></li>
+</ul>
+<p>This is the goal of my ongoing <strong>Agda Core</strong> project
+(funded by NWO Veni)</p>
+</section>
+<section id="main-challenges" class="slide level2">
+<h2>Main challenges</h2>
+<ul>
+<li>Deciding on the right feature-set for Agda Core</li>
+<li><strong>Formalizing syntax with binders</strong></li>
+<li>Ensuring totality</li>
+</ul>
+</section></section>
+<section>
+<section id="well-scoped-syntax" class="title-slide slide level1">
+<h1>Well-scoped syntax</h1>
+
+</section>
+<section id="why-scope-your-syntax" class="slide level2">
+<h2>Why scope your syntax?</h2>
+<p>Formalizing and/or implementing a dependently typed language can be
+hard.</p>
+<p>We can offload the <em>boring complexity</em> onto the type checker
+so we can focus on the <em>essential complexity</em>.</p>
+<p>Hence, <strong>well-scoped syntax</strong>.</p>
+</section>
+<section id="well-scoped-de-bruijn" class="slide level2">
+<h2>Well-scoped de Bruijn</h2>
+<!--
+<pre class="Agda"><a id="1121" class="Keyword">module</a> <a id="1128" href="slides.html" class="Module">_</a> <a id="1130" class="Keyword">where</a>
+<a id="1136" class="Keyword">open</a> <a id="1141" class="Keyword">import</a> <a id="1148" href="Preliminaries.html" class="Module">Preliminaries</a> <a id="1162" class="Keyword">hiding</a> <a id="1169" class="Symbol">(</a><a id="1170" href="Preliminaries.html#594" class="InductiveConstructor">left</a><a id="1174" class="Symbol">;</a> <a id="1176" href="Preliminaries.html#613" class="InductiveConstructor">right</a><a id="1181" class="Symbol">)</a>
+<a id="1183" class="Keyword">postulate</a> <a id="⋯"></a><a id="1193" href="slides.html#1193" class="Postulate">⋯</a> <a id="1195" class="Symbol">:</a> <a id="1197" class="Symbol">{</a><a id="1198" href="slides.html#1198" class="Bound">A</a> <a id="1200" class="Symbol">:</a> <a id="1202" href="Agda.Primitive.html#320" class="Primitive">Set</a><a id="1205" class="Symbol">}</a> <a id="1207" class="Symbol">→</a> <a id="1209" href="slides.html#1198" class="Bound">A</a>
+<a id="1211" class="Keyword">variable</a> <a id="1220" href="slides.html#1220" class="Generalizable">α</a> <a id="1222" href="slides.html#1222" class="Generalizable">α₁</a> <a id="1225" href="slides.html#1225" class="Generalizable">α₂</a> <a id="1228" href="slides.html#1228" class="Generalizable">β</a> <a id="1230" href="slides.html#1230" class="Generalizable">β₁</a> <a id="1233" href="slides.html#1233" class="Generalizable">β₂</a> <a id="1236" href="slides.html#1236" class="Generalizable">γ</a> <a id="1238" href="slides.html#1238" class="Generalizable">δ</a> <a id="1240" class="Symbol">:</a> <a id="1242" href="Preliminaries.html#475" class="Generalizable">A</a>
+<a id="1244" class="Keyword">module</a> <a id="DeBruijn"></a><a id="1251" href="slides.html#1251" class="Module">DeBruijn</a> <a id="1260" class="Keyword">where</a>
+</pre>-->
+<pre class="Agda">  <a id="1281" class="Keyword">data</a> <a id="DeBruijn.Var"></a><a id="1286" href="slides.html#1286" class="Datatype">Var</a> <a id="1290" class="Symbol">:</a> <a id="1292" class="Symbol">(</a><a id="1293" href="slides.html#1293" class="Bound">n</a> <a id="1295" class="Symbol">:</a> <a id="1297" href="Agda.Builtin.Nat.html#186" class="Datatype">Nat</a><a id="1300" class="Symbol">)</a> <a id="1302" class="Symbol">→</a> <a id="1304" href="Agda.Primitive.html#320" class="Primitive">Set</a> <a id="1308" class="Keyword">where</a>
+    <a id="DeBruijn.Var.zero"></a><a id="1318" href="slides.html#1318" class="InductiveConstructor">zero</a> <a id="1323" class="Symbol">:</a>         <a id="1333" href="slides.html#1286" class="Datatype">Var</a> <a id="1337" class="Symbol">(</a><a id="1338" href="Agda.Builtin.Nat.html#217" class="InductiveConstructor">suc</a> <a id="1342" href="Preliminaries.html#507" class="Generalizable">n</a><a id="1343" class="Symbol">)</a>
+    <a id="DeBruijn.Var.suc"></a><a id="1349" href="slides.html#1349" class="InductiveConstructor">suc</a>  <a id="1354" class="Symbol">:</a> <a id="1356" href="slides.html#1286" class="Datatype">Var</a> <a id="1360" href="Preliminaries.html#507" class="Generalizable">n</a> <a id="1362" class="Symbol">→</a> <a id="1364" href="slides.html#1286" class="Datatype">Var</a> <a id="1368" class="Symbol">(</a><a id="1369" href="Agda.Builtin.Nat.html#217" class="InductiveConstructor">suc</a> <a id="1373" href="Preliminaries.html#507" class="Generalizable">n</a><a id="1374" class="Symbol">)</a>
+
+  <a id="1379" class="Keyword">data</a> <a id="DeBruijn.Term"></a><a id="1384" href="slides.html#1384" class="Datatype">Term</a> <a id="1389" class="Symbol">(</a><a id="1390" href="slides.html#1390" class="Bound">n</a> <a id="1392" class="Symbol">:</a> <a id="1394" href="Agda.Builtin.Nat.html#186" class="Datatype">Nat</a><a id="1397" class="Symbol">)</a> <a id="1399" class="Symbol">:</a> <a id="1401" href="Agda.Primitive.html#320" class="Primitive">Set</a> <a id="1405" class="Keyword">where</a>
+    <a id="DeBruijn.Term.var"></a><a id="1415" href="slides.html#1415" class="InductiveConstructor">var</a> <a id="1419" class="Symbol">:</a> <a id="1421" href="slides.html#1286" class="Datatype">Var</a> <a id="1425" href="slides.html#1390" class="Bound">n</a>           <a id="1437" class="Symbol">→</a> <a id="1439" href="slides.html#1384" class="Datatype">Term</a> <a id="1444" href="slides.html#1390" class="Bound">n</a>
+    <a id="DeBruijn.Term.lam"></a><a id="1450" href="slides.html#1450" class="InductiveConstructor">lam</a> <a id="1454" class="Symbol">:</a> <a id="1456" href="slides.html#1384" class="Datatype">Term</a> <a id="1461" class="Symbol">(</a><a id="1462" href="Agda.Builtin.Nat.html#217" class="InductiveConstructor">suc</a> <a id="1466" href="slides.html#1390" class="Bound">n</a><a id="1467" class="Symbol">)</a>    <a id="1472" class="Symbol">→</a> <a id="1474" href="slides.html#1384" class="Datatype">Term</a> <a id="1479" href="slides.html#1390" class="Bound">n</a>
+    <a id="DeBruijn.Term.app"></a><a id="1485" href="slides.html#1485" class="InductiveConstructor">app</a> <a id="1489" class="Symbol">:</a> <a id="1491" href="slides.html#1384" class="Datatype">Term</a> <a id="1496" href="slides.html#1390" class="Bound">n</a> <a id="1498" class="Symbol">→</a> <a id="1500" href="slides.html#1384" class="Datatype">Term</a> <a id="1505" href="slides.html#1390" class="Bound">n</a> <a id="1507" class="Symbol">→</a> <a id="1509" href="slides.html#1384" class="Datatype">Term</a> <a id="1514" href="slides.html#1390" class="Bound">n</a>
+</pre>
+<p><strong>Limitations:</strong></p>
+<ul>
+<li>Hard to understand for humans</li>
+<li>Permutations of variables are invisible in the type</li>
+<li>Forces linear lookup on contexts and environments</li>
+</ul>
+</section>
+<section id="an-abstract-scope-interface" class="slide level2">
+<h2>An abstract scope interface</h2>
+<p>We require the following operations on scopes:</p>
+<ol type="1">
+<li>An <strong>empty scope</strong></li>
+<li>A <strong>singleton scope</strong></li>
+<li>A <strong>disjoint union</strong> of scopes</li>
+<li>A <strong>weakening</strong> operation on variables</li>
+<li>A <strong>complement</strong> of each subscope</li>
+<li><strong>Decidable equality</strong> of variables</li>
+</ol>
+</section>
+<section id="why-do-we-need-complements" class="slide level2">
+<h2>Why do we need complements?</h2>
+<p>The typing rule for case expressions in Agda Core:</p>
+<p><span class="math display">\[
+\frac{\begin{array}{c}
+  \Gamma = \Gamma_1(x : A)\Gamma_2 \qquad
+  A \leadsto \texttt{D}~\overline{p} \\
+  \forall (c : (\overline{y} : \Delta) →
+D~\overline{v}).~\Gamma_1(\overline{y} : \Delta)\Gamma_2\sigma \vdash b
+: B\sigma \\
+  (\text{where } \sigma = [x ↦ c~\overline{y}])
+  \end{array}
+}{
+  \Gamma \vdash \texttt{case}~x~\texttt{of}~\overline{c~\overline{y}
+\mapsto b} : B
+}
+\]</span></p>
+<p>This requires the ability to <em>delete</em> a variable from a scope,
+which is a kind of complement.</p>
+</section>
+<section id="proof-relevant-separation-algebra" class="slide level2">
+<h2>Proof-relevant separation algebra</h2>
+<p>We work with a <em>ternary relation</em> that indicates how a scope
+can be split in two disjoint parts:</p>
+<p><span class="math display">\[ p : α ⋈ β ≡ γ \]</span></p>
+<p>We can then define elementhood and complement:</p>
+<ul>
+<li><code>α ⊆ β = Σ Scope (λ γ → α ⋈ γ ≡ β)</code></li>
+<li><code>x ∈ α = [ x ] ⊆ α</code></li>
+<li><code>p ᶜ   = fst</code></li>
+</ul>
+</section>
+<section id="one-more-missing-operation" class="slide level2">
+<h2>One more missing operation</h2>
+<p>To define <em>substitution</em> for case expressions, we need a
+<em>four-way separation</em>:</p>
+<div class="columns">
+<div class="column">
+<p>If <span class="math inline">\(α₁ ⋈ α₂ ≡ γ\)</span> and <span
+class="math inline">\(β₁ ⋈ β₂ ≡ γ\)</span>, then <span
+class="math inline">\(γ₁ ⋈ γ₂ ≡ α₁\)</span>, <span
+class="math inline">\(γ₃ ⋈ γ₄ ≡ α₂\)</span>, <span
+class="math inline">\(γ₁ ⋈ γ₃ ≡ β₁\)</span>, <span
+class="math inline">\(γ₂ ⋈ γ₄ ≡ β₂\)</span></p>
+</div><div class="column">
+<p><img data-src="./quad-separation.svg" style="width:100.0%" /></p>
+</div>
+</div>
+</section></section>
+<section>
+<section id="towards-a-concrete-implementation"
+class="title-slide slide level1">
+<h1>Towards a concrete implementation</h1>
+
+</section>
+<section id="scopes-as-lists-of-names" class="slide level2">
+<h2>Scopes as lists of names</h2>
+<p>Why not simply represent scopes as <em>lists of names</em>?</p>
+<!--
+<pre class="Agda"><a id="3244" class="Keyword">module</a> <a id="ListScopes"></a><a id="3251" href="slides.html#3251" class="Module">ListScopes</a> <a id="3262" class="Symbol">(</a><a id="3263" href="slides.html#3263" class="Bound">Name</a> <a id="3268" class="Symbol">:</a> <a id="3270" href="Agda.Primitive.html#320" class="Primitive">Set</a><a id="3273" class="Symbol">)</a> <a id="3275" class="Keyword">where</a>
+  <a id="ListScopes.Scope"></a><a id="3283" href="slides.html#3283" class="Function">Scope</a> <a id="3289" class="Symbol">:</a> <a id="3291" href="Agda.Primitive.html#320" class="Primitive">Set</a>
+  <a id="ListScopes.∅"></a><a id="3297" href="slides.html#3297" class="Function">∅</a>     <a id="3303" class="Symbol">:</a> <a id="3305" href="slides.html#3283" class="Function">Scope</a>
+  <a id="ListScopes.[_]"></a><a id="3313" href="slides.html#3313" class="Function Operator">[_]</a>   <a id="3319" class="Symbol">:</a> <a id="3321" href="slides.html#3263" class="Bound">Name</a> <a id="3326" class="Symbol">→</a> <a id="3328" href="slides.html#3283" class="Function">Scope</a>
+  <a id="3336" class="Keyword">infix</a> <a id="3342" class="Number">5</a> <a id="3344" href="slides.html#3439" class="Datatype Operator">_⋈_≡_</a>
+</pre>-->
+<pre class="Agda">  <a id="3364" href="slides.html#3283" class="Function">Scope</a>  <a id="3371" class="Symbol">=</a> <a id="3373" href="Agda.Builtin.List.html#130" class="Datatype">List</a> <a id="3378" href="slides.html#3263" class="Bound">Name</a>
+  <a id="3385" href="slides.html#3297" class="Function">∅</a>      <a id="3392" class="Symbol">=</a> <a id="3394" href="Agda.Builtin.List.html#167" class="InductiveConstructor">[]</a>
+  <a id="3399" href="slides.html#3313" class="Function Operator">[</a> <a id="3401" href="slides.html#3401" class="Bound">x</a> <a id="3403" href="slides.html#3313" class="Function Operator">]</a>  <a id="3406" class="Symbol">=</a> <a id="3408" href="slides.html#3401" class="Bound">x</a> <a id="3410" href="Agda.Builtin.List.html#182" class="InductiveConstructor Operator">∷</a> <a id="3412" href="Agda.Builtin.List.html#167" class="InductiveConstructor">[]</a>
+  <a id="ListScopes._⋄_"></a><a id="3417" href="slides.html#3417" class="Function Operator">_⋄_</a>    <a id="3424" class="Symbol">=</a> <a id="3426" href="Preliminaries.html#1421" class="Function Operator">_++_</a>
+
+  <a id="3434" class="Keyword">data</a> <a id="ListScopes._⋈_≡_"></a><a id="3439" href="slides.html#3439" class="Datatype Operator">_⋈_≡_</a> <a id="3445" class="Symbol">:</a> <a id="3447" href="slides.html#3283" class="Function">Scope</a> <a id="3453" class="Symbol">→</a> <a id="3455" href="slides.html#3283" class="Function">Scope</a> <a id="3461" class="Symbol">→</a> <a id="3463" href="slides.html#3283" class="Function">Scope</a> <a id="3469" class="Symbol">→</a> <a id="3471" href="Agda.Primitive.html#320" class="Primitive">Set</a> <a id="3475" class="Keyword">where</a>
+    <a id="ListScopes._⋈_≡_.done"></a><a id="3485" href="slides.html#3485" class="InductiveConstructor">done</a>  <a id="3491" class="Symbol">:</a>                     <a id="3513" href="slides.html#3297" class="Function">∅</a> <a id="3515" href="slides.html#3439" class="Datatype Operator">⋈</a>         <a id="3525" href="slides.html#3297" class="Function">∅</a> <a id="3527" href="slides.html#3439" class="Datatype Operator">≡</a>         <a id="3537" href="slides.html#3297" class="Function">∅</a>
+    <a id="ListScopes._⋈_≡_.left"></a><a id="3543" href="slides.html#3543" class="InductiveConstructor">left</a>  <a id="3549" class="Symbol">:</a> <a id="3551" href="slides.html#1220" class="Generalizable">α</a> <a id="3553" href="slides.html#3439" class="Datatype Operator">⋈</a> <a id="3555" href="slides.html#1228" class="Generalizable">β</a> <a id="3557" href="slides.html#3439" class="Datatype Operator">≡</a> <a id="3559" href="slides.html#1236" class="Generalizable">γ</a> <a id="3561" class="Symbol">→</a> <a id="3563" href="slides.html#3313" class="Function Operator">[</a> <a id="3565" href="Preliminaries.html#489" class="Generalizable">x</a> <a id="3567" href="slides.html#3313" class="Function Operator">]</a> <a id="3569" href="slides.html#3417" class="Function Operator">⋄</a> <a id="3571" href="slides.html#1220" class="Generalizable">α</a> <a id="3573" href="slides.html#3439" class="Datatype Operator">⋈</a>         <a id="3583" href="slides.html#1228" class="Generalizable">β</a> <a id="3585" href="slides.html#3439" class="Datatype Operator">≡</a> <a id="3587" href="slides.html#3313" class="Function Operator">[</a> <a id="3589" href="Preliminaries.html#489" class="Generalizable">x</a> <a id="3591" href="slides.html#3313" class="Function Operator">]</a> <a id="3593" href="slides.html#3417" class="Function Operator">⋄</a> <a id="3595" href="slides.html#1236" class="Generalizable">γ</a>
+    <a id="ListScopes._⋈_≡_.right"></a><a id="3601" href="slides.html#3601" class="InductiveConstructor">right</a> <a id="3607" class="Symbol">:</a> <a id="3609" href="slides.html#1220" class="Generalizable">α</a> <a id="3611" href="slides.html#3439" class="Datatype Operator">⋈</a> <a id="3613" href="slides.html#1228" class="Generalizable">β</a> <a id="3615" href="slides.html#3439" class="Datatype Operator">≡</a> <a id="3617" href="slides.html#1236" class="Generalizable">γ</a> <a id="3619" class="Symbol">→</a>         <a id="3629" href="slides.html#1220" class="Generalizable">α</a> <a id="3631" href="slides.html#3439" class="Datatype Operator">⋈</a> <a id="3633" href="slides.html#3313" class="Function Operator">[</a> <a id="3635" href="Preliminaries.html#489" class="Generalizable">x</a> <a id="3637" href="slides.html#3313" class="Function Operator">]</a> <a id="3639" href="slides.html#3417" class="Function Operator">⋄</a> <a id="3641" href="slides.html#1228" class="Generalizable">β</a> <a id="3643" href="slides.html#3439" class="Datatype Operator">≡</a> <a id="3645" href="slides.html#3313" class="Function Operator">[</a> <a id="3647" href="Preliminaries.html#489" class="Generalizable">x</a> <a id="3649" href="slides.html#3313" class="Function Operator">]</a> <a id="3651" href="slides.html#3417" class="Function Operator">⋄</a> <a id="3653" href="slides.html#1236" class="Generalizable">γ</a>
+</pre>
+<p><strong>Problem.</strong> The (size of the) scope is needed at
+run-time for weakening!</p>
+<!--
+## Scopes as binary trees
+
+We can avoid the need for representing scopes at run-time by modeling scopes as *binary trees*:
+
+<pre class="Agda"><a id="3870" class="Keyword">module</a> <a id="TreeScopes"></a><a id="3877" href="slides.html#3877" class="Module">TreeScopes</a> <a id="3888" class="Symbol">(</a><a id="3889" href="slides.html#3889" class="Bound">Name</a> <a id="3894" class="Symbol">:</a> <a id="3896" href="Agda.Primitive.html#320" class="Primitive">Set</a><a id="3899" class="Symbol">)</a> <a id="3901" class="Keyword">where</a>
+</pre>
+<pre class="Agda">  <a id="3918" class="Keyword">data</a> <a id="TreeScopes.Scope"></a><a id="3923" href="slides.html#3923" class="Datatype">Scope</a> <a id="3929" class="Symbol">:</a> <a id="3931" href="Agda.Primitive.html#320" class="Primitive">Set</a> <a id="3935" class="Keyword">where</a>
+    <a id="TreeScopes.Scope.∅"></a><a id="3945" href="slides.html#3945" class="InductiveConstructor">∅</a>   <a id="3949" class="Symbol">:</a> <a id="3951" href="slides.html#3923" class="Datatype">Scope</a>
+    <a id="TreeScopes.Scope.[_]"></a><a id="3961" href="slides.html#3961" class="InductiveConstructor Operator">[_]</a> <a id="3965" class="Symbol">:</a> <a id="3967" href="slides.html#3889" class="Bound">Name</a> <a id="3972" class="Symbol">→</a> <a id="3974" href="slides.html#3923" class="Datatype">Scope</a>
+    <a id="TreeScopes.Scope._⋄_"></a><a id="3984" href="slides.html#3984" class="InductiveConstructor Operator">_⋄_</a> <a id="3988" class="Symbol">:</a> <a id="3990" href="slides.html#3923" class="Datatype">Scope</a> <a id="3996" class="Symbol">→</a> <a id="3998" href="slides.html#3923" class="Datatype">Scope</a> <a id="4004" class="Symbol">→</a> <a id="4006" href="slides.html#3923" class="Datatype">Scope</a>
+
+</pre>-->
+</section>
+<section id="a-fancy-type-of-separations" class="slide level2">
+<h2>A fancy type of separations</h2>
+<p>We can avoid representing scopes at run-time by adding constructors
+to the separation type:</p>
+<pre class="Agda">  <a id="4153" class="Keyword">data</a> <a id="TreeScopes._⋈_≡_"></a><a id="4158" href="slides.html#4158" class="Datatype Operator">_⋈_≡_</a> <a id="4164" class="Symbol">:</a> <a id="4166" class="Symbol">(</a><a id="4167" href="slides.html#4167" class="Bound">α</a> <a id="4169" href="slides.html#4169" class="Bound">β</a> <a id="4171" href="slides.html#4171" class="Bound">γ</a> <a id="4173" class="Symbol">:</a> <a id="4175" href="slides.html#3923" class="Datatype">Scope</a><a id="4180" class="Symbol">)</a> <a id="4182" class="Symbol">→</a> <a id="4184" href="Agda.Primitive.html#320" class="Primitive">Set</a> <a id="4188" class="Keyword">where</a>
+    <a id="TreeScopes._⋈_≡_.∅-l"></a><a id="4198" href="slides.html#4198" class="InductiveConstructor">∅-l</a>  <a id="4203" class="Symbol">:</a> <a id="4205" href="slides.html#3945" class="InductiveConstructor">∅</a>         <a id="4215" href="slides.html#4158" class="Datatype Operator">⋈</a> <a id="4217" href="slides.html#1228" class="Generalizable">β</a>         <a id="4227" href="slides.html#4158" class="Datatype Operator">≡</a> <a id="4229" href="slides.html#1228" class="Generalizable">β</a>
+    <a id="TreeScopes._⋈_≡_.∅-r"></a><a id="4235" href="slides.html#4235" class="InductiveConstructor">∅-r</a>  <a id="4240" class="Symbol">:</a> <a id="4242" href="slides.html#1220" class="Generalizable">α</a>         <a id="4252" href="slides.html#4158" class="Datatype Operator">⋈</a> <a id="4254" href="slides.html#3945" class="InductiveConstructor">∅</a>         <a id="4264" href="slides.html#4158" class="Datatype Operator">≡</a> <a id="4266" href="slides.html#1220" class="Generalizable">α</a>
+    <a id="TreeScopes._⋈_≡_.join"></a><a id="4272" href="slides.html#4272" class="InductiveConstructor">join</a> <a id="4277" class="Symbol">:</a> <a id="4279" href="slides.html#1220" class="Generalizable">α</a>         <a id="4289" href="slides.html#4158" class="Datatype Operator">⋈</a> <a id="4291" href="slides.html#1228" class="Generalizable">β</a>         <a id="4301" href="slides.html#4158" class="Datatype Operator">≡</a> <a id="4303" class="Symbol">(</a><a id="4304" href="slides.html#1220" class="Generalizable">α</a> <a id="4306" href="slides.html#3984" class="InductiveConstructor Operator">⋄</a> <a id="4308" href="slides.html#1228" class="Generalizable">β</a><a id="4309" class="Symbol">)</a>
+    <a id="TreeScopes._⋈_≡_.swap"></a><a id="4315" href="slides.html#4315" class="InductiveConstructor">swap</a> <a id="4320" class="Symbol">:</a> <a id="4322" href="slides.html#1220" class="Generalizable">α</a>         <a id="4332" href="slides.html#4158" class="Datatype Operator">⋈</a> <a id="4334" href="slides.html#1228" class="Generalizable">β</a>         <a id="4344" href="slides.html#4158" class="Datatype Operator">≡</a> <a id="4346" class="Symbol">(</a><a id="4347" href="slides.html#1228" class="Generalizable">β</a> <a id="4349" href="slides.html#3984" class="InductiveConstructor Operator">⋄</a> <a id="4351" href="slides.html#1220" class="Generalizable">α</a><a id="4352" class="Symbol">)</a>
+    <a id="TreeScopes._⋈_≡_.⋄-ll"></a><a id="4358" href="slides.html#4358" class="InductiveConstructor">⋄-ll</a> <a id="4363" class="Symbol">:</a>       <a id="4371" href="slides.html#1225" class="Generalizable">α₂</a>  <a id="4375" href="slides.html#4158" class="Datatype Operator">⋈</a> <a id="4377" href="slides.html#1228" class="Generalizable">β</a>         <a id="4387" href="slides.html#4158" class="Datatype Operator">≡</a> <a id="4389" href="slides.html#1238" class="Generalizable">δ</a>       <a id="4397" class="Symbol">→</a> <a id="4399" href="slides.html#1222" class="Generalizable">α₁</a> <a id="4402" href="slides.html#4158" class="Datatype Operator">⋈</a> <a id="4404" href="slides.html#1238" class="Generalizable">δ</a>  <a id="4407" href="slides.html#4158" class="Datatype Operator">≡</a> <a id="4409" href="slides.html#1236" class="Generalizable">γ</a>
+         <a id="4420" class="Symbol">→</a> <a id="4422" class="Symbol">(</a><a id="4423" href="slides.html#1222" class="Generalizable">α₁</a> <a id="4426" href="slides.html#3984" class="InductiveConstructor Operator">⋄</a> <a id="4428" href="slides.html#1225" class="Generalizable">α₂</a><a id="4430" class="Symbol">)</a> <a id="4432" href="slides.html#4158" class="Datatype Operator">⋈</a> <a id="4434" href="slides.html#1228" class="Generalizable">β</a>         <a id="4444" href="slides.html#4158" class="Datatype Operator">≡</a> <a id="4446" href="slides.html#1236" class="Generalizable">γ</a>
+    <a id="TreeScopes._⋈_≡_.⋄-lr"></a><a id="4452" href="slides.html#4452" class="InductiveConstructor">⋄-lr</a> <a id="4457" class="Symbol">:</a>  <a id="4460" href="slides.html#1222" class="Generalizable">α₁</a>       <a id="4469" href="slides.html#4158" class="Datatype Operator">⋈</a> <a id="4471" href="slides.html#1228" class="Generalizable">β</a>         <a id="4481" href="slides.html#4158" class="Datatype Operator">≡</a> <a id="4483" href="slides.html#1238" class="Generalizable">δ</a>       <a id="4491" class="Symbol">→</a> <a id="4493" href="slides.html#1238" class="Generalizable">δ</a>  <a id="4496" href="slides.html#4158" class="Datatype Operator">⋈</a> <a id="4498" href="slides.html#1225" class="Generalizable">α₂</a> <a id="4501" href="slides.html#4158" class="Datatype Operator">≡</a> <a id="4503" href="slides.html#1236" class="Generalizable">γ</a>
+         <a id="4514" class="Symbol">→</a> <a id="4516" class="Symbol">(</a><a id="4517" href="slides.html#1222" class="Generalizable">α₁</a> <a id="4520" href="slides.html#3984" class="InductiveConstructor Operator">⋄</a> <a id="4522" href="slides.html#1225" class="Generalizable">α₂</a><a id="4524" class="Symbol">)</a> <a id="4526" href="slides.html#4158" class="Datatype Operator">⋈</a> <a id="4528" href="slides.html#1228" class="Generalizable">β</a>         <a id="4538" href="slides.html#4158" class="Datatype Operator">≡</a> <a id="4540" href="slides.html#1236" class="Generalizable">γ</a>
+    <a id="TreeScopes._⋈_≡_.⋄-rl"></a><a id="4546" href="slides.html#4546" class="InductiveConstructor">⋄-rl</a> <a id="4551" class="Symbol">:</a> <a id="4553" href="slides.html#1220" class="Generalizable">α</a>         <a id="4563" href="slides.html#4158" class="Datatype Operator">⋈</a>       <a id="4571" href="slides.html#1233" class="Generalizable">β₂</a>  <a id="4575" href="slides.html#4158" class="Datatype Operator">≡</a> <a id="4577" href="slides.html#1238" class="Generalizable">δ</a>       <a id="4585" class="Symbol">→</a> <a id="4587" href="slides.html#1230" class="Generalizable">β₁</a> <a id="4590" href="slides.html#4158" class="Datatype Operator">⋈</a> <a id="4592" href="slides.html#1238" class="Generalizable">δ</a>  <a id="4595" href="slides.html#4158" class="Datatype Operator">≡</a> <a id="4597" href="slides.html#1236" class="Generalizable">γ</a>
+         <a id="4608" class="Symbol">→</a> <a id="4610" href="slides.html#1220" class="Generalizable">α</a>         <a id="4620" href="slides.html#4158" class="Datatype Operator">⋈</a> <a id="4622" class="Symbol">(</a><a id="4623" href="slides.html#1230" class="Generalizable">β₁</a> <a id="4626" href="slides.html#3984" class="InductiveConstructor Operator">⋄</a> <a id="4628" href="slides.html#1233" class="Generalizable">β₂</a><a id="4630" class="Symbol">)</a> <a id="4632" href="slides.html#4158" class="Datatype Operator">≡</a> <a id="4634" href="slides.html#1236" class="Generalizable">γ</a>
+    <a id="TreeScopes._⋈_≡_.⋄-rr"></a><a id="4640" href="slides.html#4640" class="InductiveConstructor">⋄-rr</a> <a id="4645" class="Symbol">:</a> <a id="4647" href="slides.html#1220" class="Generalizable">α</a>         <a id="4657" href="slides.html#4158" class="Datatype Operator">⋈</a>  <a id="4660" href="slides.html#1230" class="Generalizable">β₁</a>       <a id="4669" href="slides.html#4158" class="Datatype Operator">≡</a> <a id="4671" href="slides.html#1238" class="Generalizable">δ</a>       <a id="4679" class="Symbol">→</a> <a id="4681" href="slides.html#1238" class="Generalizable">δ</a>  <a id="4684" href="slides.html#4158" class="Datatype Operator">⋈</a> <a id="4686" href="slides.html#1233" class="Generalizable">β₂</a> <a id="4689" href="slides.html#4158" class="Datatype Operator">≡</a> <a id="4691" href="slides.html#1236" class="Generalizable">γ</a>
+         <a id="4702" class="Symbol">→</a> <a id="4704" href="slides.html#1220" class="Generalizable">α</a>         <a id="4714" href="slides.html#4158" class="Datatype Operator">⋈</a> <a id="4716" class="Symbol">(</a><a id="4717" href="slides.html#1230" class="Generalizable">β₁</a> <a id="4720" href="slides.html#3984" class="InductiveConstructor Operator">⋄</a> <a id="4722" href="slides.html#1233" class="Generalizable">β₂</a><a id="4724" class="Symbol">)</a> <a id="4726" href="slides.html#4158" class="Datatype Operator">≡</a> <a id="4728" href="slides.html#1236" class="Generalizable">γ</a>
+</pre>
+</section>
+<section id="problem-with-this-approach" class="slide level2">
+<h2>Problem with this approach</h2>
+<p>Now scopes are not needed at run-time, but separation proofs are
+<strong>no longer unique</strong>:</p>
+<pre class="Agda">  <a id="TreeScopes.enlarge"></a><a id="4860" href="slides.html#4860" class="Function">enlarge</a> <a id="4868" class="Symbol">:</a> <a id="4870" class="Symbol">(</a><a id="4871" href="slides.html#1222" class="Generalizable">α₁</a> <a id="4874" href="slides.html#3984" class="InductiveConstructor Operator">⋄</a> <a id="4876" href="slides.html#1225" class="Generalizable">α₂</a><a id="4878" class="Symbol">)</a> <a id="4880" href="slides.html#4158" class="Datatype Operator">⋈</a> <a id="4882" href="slides.html#1228" class="Generalizable">β</a> <a id="4884" href="slides.html#4158" class="Datatype Operator">≡</a> <a id="4886" href="slides.html#1236" class="Generalizable">γ</a> <a id="4888" class="Symbol">→</a> <a id="4890" class="Symbol">(</a><a id="4891" href="slides.html#1222" class="Generalizable">α₁</a> <a id="4894" href="slides.html#3984" class="InductiveConstructor Operator">⋄</a> <a id="4896" href="slides.html#1225" class="Generalizable">α₂</a><a id="4898" class="Symbol">)</a> <a id="4900" href="slides.html#4158" class="Datatype Operator">⋈</a> <a id="4902" href="slides.html#1228" class="Generalizable">β</a> <a id="4904" href="slides.html#4158" class="Datatype Operator">≡</a> <a id="4906" href="slides.html#1236" class="Generalizable">γ</a>
+  <a id="4910" href="slides.html#4860" class="Function">enlarge</a> <a id="4918" href="slides.html#4918" class="Bound">p</a> <a id="4920" class="Symbol">=</a> <a id="4922" href="slides.html#4358" class="InductiveConstructor">⋄-ll</a> <a id="4927" href="slides.html#4272" class="InductiveConstructor">join</a> <a id="4932" class="Symbol">(</a><a id="4933" href="slides.html#4640" class="InductiveConstructor">⋄-rr</a> <a id="4938" href="slides.html#4272" class="InductiveConstructor">join</a> <a id="4943" href="slides.html#4918" class="Bound">p</a><a id="4944" class="Symbol">)</a>
+</pre>
+<p>This causes problems with the termination checker.</p>
+<p>Because of this, constructing four-way separation still seems to be
+impossible without inspecting the scopes.</p>
+</section></section>
+<section>
+<section id="conclusion" class="title-slide slide level1">
+<h1>Conclusion</h1>
+
+</section>
+<section id="ツ_" class="slide level2">
+<h2><code>¯\_(ツ)_/¯</code></h2>
+<p><strong>Lesson 1.</strong> Proof-relevant separation algebras are a
+useful interface for working with well-scoped syntax.</p>
+<p><strong>Lesson 2.</strong> (Conjecture) It is impossible to implement
+this interface such that both:</p>
+<ul>
+<li>scopes are <em>run-time irrelevant</em></li>
+<li>separation proofs are <em>unique</em></li>
+</ul>
+</section>
+<section id="a-word-of-caution" class="slide level2">
+<h2>A word of caution</h2>
+<p>Expressive type systems such as QTT can be a powerful tool for
+designing an API.</p>
+<p>However, it’s easy to end up with a design that has
+<strong>no</strong> reasonable implementation.</p>
+<p>Keep yourself honest and always develop at least one implementation
+alongside your API!</p>
+</section>
+<section id="questions" class="slide level2">
+<h2>Questions?</h2>
+</section></section>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/reveal.js@4.3.1/dist/reveal.js"></script>
+
+  <!-- reveal.js plugins -->
+  <script src="https://unpkg.com/reveal.js@4.3.1/plugin/notes/notes.js"></script>
+  <script src="https://unpkg.com/reveal.js@4.3.1/plugin/search/search.js"></script>
+  <script src="https://unpkg.com/reveal.js@4.3.1/plugin/zoom/zoom.js"></script>
+  <script src="https://unpkg.com/reveal.js@4.3.1/plugin/math/math.js"></script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: true,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'bottom-right',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: false,
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: false,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'default',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: true,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'linear',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'fade',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    </body>
+</html>

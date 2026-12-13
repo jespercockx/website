@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="generator" content="pandoc">
+  <meta name="author" content="Jesper Cockx">
+  <meta name="dcterms.date" content="2021-06-09">
+  <title>Verifying five Haskell libraries with Agda2Hs</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/3.8.0/css/reset.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/3.8.0/css/reveal.css">
+  <style>
+      code{white-space: pre-wrap;}
+      span.smallcaps{font-variant: small-caps;}
+      span.underline{text-decoration: underline;}
+      div.column{display: inline-block; vertical-align: top; width: 50%;}
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/3.8.0/css/theme/black.css" id="theme">
+  <link rel="stylesheet" href="Agda.css"/>
+  <link rel="stylesheet" href="theme.css"/>
+  <!-- Printing and PDF exports -->
+  <script>
+    var link = document.createElement( 'link' );
+    link.rel = 'stylesheet';
+    link.type = 'text/css';
+    link.href = window.location.search.match( /print-pdf/gi ) ? 'https://cdnjs.cloudflare.com/ajax/libs/reveal.js/3.8.0/css/print/pdf.css' : 'https://cdnjs.cloudflare.com/ajax/libs/reveal.js/3.8.0/css/print/paper.css';
+    document.getElementsByTagName( 'head' )[0].appendChild( link );
+  </script>
+  <!--[if lt IE 9]>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/3.8.0/lib/js/html5shiv.js"></script>
+  <![endif]-->
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide">
+  <h1 class="title">Verifying five Haskell libraries with Agda2Hs</h1>
+  <p class="subtitle">Talk at AIM XXXIV</p>
+  <p class="author">Jesper Cockx</p>
+  <p class="date">9 June 2021</p>
+</section>
+
+<section><section id="introduction" class="title-slide slide level1"><h1>Introduction</h1></section><section id="motivation" class="slide level2">
+<h2>Motivation</h2>
+<p>With Agda, we can write verified functional programs (hooray!)</p>
+<p>However, not everyone uses Agda (booh!)</p>
+<p>How can we give the benefits of verified code to those poor people??</p>
+</section><section id="enter-agda2hs" class="slide level2">
+<h2>Enter Agda2Hs</h2>
+<p><a href="https://github.com/agda/agda2hs">Agda2Hs</a> is an Agda backend that maps a <strong>subset</strong> of Agda to readable Haskell code.</p>
+<p>How to use Agda2Hs:</p>
+<ol type="1">
+<li>Write library in Agda</li>
+<li>Verify library in Agda</li>
+<li>Translate verified code to Haskell</li>
+<li>???</li>
+<li>Profit</li>
+</ol>
+</section><section id="our-research-question" class="slide level2">
+<h2>Our research question</h2>
+<p><em>How feasible is it to verify Haskell libraries using Agda2Hs?</em></p>
+<p>Sub-questions: how hard is it to…</p>
+<ol type="1">
+<li>port Haskell code to Agda?</li>
+<li>state the properties and invariants?</li>
+<li>actually prove them?</li>
+</ol>
+</section><section id="research-project-at-tu-delft" class="slide level2">
+<h2>Research project at TU Delft</h2>
+<p>3rd year Bsc students work on research project for 10 weeks in groups of 5.</p>
+<p>Each student works individually on a sub-question</p>
+<p><strong>In this case:</strong> Each student works on porting and verifying one existing Haskell library with Agda2Hs.</p>
+<p>Students had basic knowledge of Haskell + Agda from FP course, but no other previous experience.</p>
+</section><section id="the-five-libraries" class="slide level2">
+<h2>The five libraries</h2>
+<ol type="1">
+<li><code>Data.Map</code>: maps implemented as binary search trees</li>
+<li><code>Data.Sequence</code>: lists implemented as finger trees</li>
+<li><code>Data.Graph</code>: algebraic graphs implemented as patricia trees</li>
+<li><code>QuadTree</code>: regions of 2D space</li>
+<li><code>RangedSet</code>: unions of continuous ranges of numbers</li>
+</ol>
+</section><section id="where-to-get-your-properties" class="slide level2">
+<h2>Where to get your properties?</h2>
+<p>There are plenty of sources for properties to prove:</p>
+<ul>
+<li>Preconditions for making partial functions total</li>
+<li>Pre- and post-conditions stated in comments</li>
+<li>Laws of type classes that are implemented</li>
+<li>Internal invariants documented in Haskell source</li>
+<li>QuickCheck properties in the source</li>
+</ul>
+</section></section>
+<section><section id="some-highlights" class="title-slide slide level1"><h1>Some highlights</h1></section><section id="data.map-library" class="slide level2">
+<h2>Data.Map library</h2>
+<p>Large and commonly used library, so it has lots of functions and low-level optimizations.</p>
+<p><img data-src="map-folds.png" /></p>
+</section><section id="sequence-library" class="slide level2">
+<h2>Sequence library</h2>
+<p>Finger trees use <em>heterogeneous recursion</em>: The type of elements changes in each step.</p>
+<p><img data-src="fingertree.png" /></p>
+</section><section id="algebraic-graph-library" class="slide level2">
+<h2>Algebraic graph library</h2>
+<p>The <code>agl</code> library defines both an <em>abstract interface</em> for working with algebraic graphs, and an implementation of this interface using Patricia trees.</p>
+<p><img data-src="graph-interface.png" /></p>
+</section><section id="quadtree" class="slide level2">
+<h2>QuadTree</h2>
+<p>This library relies heavily on <em>lenses</em>: functional getter/setter pairs which should satisfy a bunch of laws.</p>
+<p><img data-src="lenslaws.png" /></p>
+</section><section id="ranged-sets" class="slide level2">
+<h2>Ranged sets</h2>
+<p>Many functions on ranged sets do not actually preserve all invariants, so the result needs to be normalised first.</p>
+<p><img data-src="normalise-ranges.png" /></p>
+</section></section>
+<section><section id="lessons-to-be-learned" class="title-slide slide level1"><h1>Lessons to be learned</h1></section><section id="common-issue-1-boolean-blindness" class="slide level2">
+<h2>Common issue #1: Boolean blindness</h2>
+<ul>
+<li>In the FP course, I introduced the predicate <code>IsTrue : Bool -&gt; Set</code>.</li>
+<li>This looks like a nice thing since you can reuse boolean functions.</li>
+<li>… but it’s actually a bit of a trap: you know that a boolean is true but you forget <em>why</em> it is true.</li>
+</ul>
+</section><section id="common-issue-2-sticking-too-close-to-the-haskell-way" class="slide level2">
+<h2>Common issue #2: sticking too close to the Haskell way</h2>
+<ul>
+<li>It is sometimes very tricky to preserve the same type signature.</li>
+<li>Especially for partial functions preserving the type signature is not possible or not desirable.</li>
+<li>Dependent types sometimes actually drive us towards more elegant type signatures!</li>
+</ul>
+</section><section id="common-issue-3-lack-of-abstraction-in-proofs" class="slide level2">
+<h2>Common issue #3: lack of abstraction in proofs</h2>
+<ul>
+<li>Proofs by the students are often very long, and contain a lot of repeated expressions and applications of <code>cong</code>.</li>
+<li>It would be better to identify simple abstract properties and use those to simplify the proof.</li>
+<li>But this probably requires some experience to identify good auxiliary properties.</li>
+</ul>
+</section></section>
+<section><section id="conclusion" class="title-slide slide level1"><h1>Conclusion</h1></section><section id="what-can-we-conclude-so-far" class="slide level2">
+<h2>What can we conclude so far?</h2>
+<ul>
+<li>Project is still ongoing for four more weeks, but most implementation work is done</li>
+<li>Students impressed me with their productivity</li>
+<li>‘Simple’ techniques often do not scale</li>
+<li>Standard library is difficult to navigate</li>
+<li>Need for ‘design patterns’ for verifying code</li>
+</ul>
+</section></section>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/3.8.0/js/reveal.js"></script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://github.com/hakimel/reveal.js#configuration
+      Reveal.initialize({
+        // Display controls in the bottom right corner
+        controls: false,
+        // Push each slide change to the browser history
+        history: true,
+        // Vertical centering of slides
+        center: false,
+        // Transition style
+        transition: 'linear', // none/fade/slide/convex/concave/zoom
+        math: {
+          mathjax: 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.2/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // Optional reveal.js plugins
+        dependencies: [
+          { src: 'https://cdnjs.cloudflare.com/ajax/libs/reveal.js/3.8.0/lib/js/classList.js', condition: function() { return !document.body.classList; } },
+          { src: 'https://cdnjs.cloudflare.com/ajax/libs/reveal.js/3.8.0/plugin/zoom-js/zoom.js', async: true },
+          { src: 'https://cdnjs.cloudflare.com/ajax/libs/reveal.js/3.8.0/plugin/math/math.js', async: true },
+          { src: 'https://cdnjs.cloudflare.com/ajax/libs/reveal.js/3.8.0/plugin/notes/notes.js', async: true }
+        ]
+      });
+    </script>
+    </body>
+</html>
