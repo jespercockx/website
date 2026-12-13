@@ -1,213 +1,233 @@
-/*
-Theme Name: 5th Ave
-Theme URI: http://katychuang.com
-Description: A minimalist theme with excerpts on the front and a customizable footer.
-Version: 0.1
-Author: Kat Chuang
-Author URI: http://katychuang.com
-Tags: custom-colors, theme-options, two-columns, fixed-width, rtl-language-support, custom-background, translation-ready, blog, photography, portfolio, clean, elegant, minimal
+/* ==================================================================
+   jesper.cx — main stylesheet
+   ------------------------------------------------------------------
+   1 tokens · 2 base · 3 links · 4 layout · 5 header
+   6 content · 7 code · 8 tables · 9 media · 10 footer
+   11 responsive · 12 print · 13 pandoc highlighting
+   ================================================================== */
 
-Customized with some inspiration taken from https://gist.github.com/ryangray/1882525
-*/
+/* 1. Tokens ------------------------------------------------------- */
+:root {
+  --bg:           #ccc;
+  --surface:      #fff;
+  --ink:          #111;
+  --ink-soft:     #555;
+  --ink-muted:    #6f6f6f;
+  --line:         #d9d9d9;
+  --footer-bg:    #343434;
+  --footer-ink:   #eee;
+  --code-bg:      #f0f0f0;
 
+  --container: 50rem;    /* 800px */
+  --measure:   37.5rem;  /* 600px */
 
-@import url('https://fonts.googleapis.com/css?family=Open+Sans|Fredericka+the+Great');
+  --font-body:    "Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Fredericka the Great", var(--font-body);
+  --font-mono:    ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --fs-sm:   .85rem;
+  --fs-0:    1rem;
+  --fs-1:    clamp(1.1rem, 1rem + .4vw, 1.25rem);
+  --fs-2:    clamp(1.3rem, 1.15rem + .8vw, 1.6rem);
+  --fs-3:    clamp(1.6rem, 1.35rem + 1.4vw, 2.1rem);
+  --fs-hero: clamp(2.25rem, 1.4rem + 4.5vw, 4rem);
+
+  --space-1: .5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --radius:  4px;
+}
+
+/* 2. Base --------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
 
 body {
-    background-color: #CCC;
-    color: #000;     
-    font-family: 'Open Sans', sans-serif;
-    font-size: 16px;
-    margin: 0 auto;
-    max-width: 800px;
-    margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--fs-0);
+  line-height: 1.6;
 }
 
-fullwidth {
-    max-width: 800px;
+/* 3. Links -------------------------------------------------------- */
+a { color: inherit; }
+main a { text-decoration: underline; text-decoration-thickness: .07em; }
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+  border-radius: 2px;
 }
 
-a {
-    text-decoration: none;
+/* 4. Layout ------------------------------------------------------- */
+header, main {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
 }
 
-a:hover {
-    color: #96838E;
-}
-
+/* 5. Header ------------------------------------------------------- */
 header {
-    margin-bottom: 30px;
-    z-index: 999;
-    width: 100%;
+  padding: var(--space-3) var(--space-2);
+  text-align: center;
 }
-
-header div.logo {
-    width:100%;
-    text-align: center;
-    font-family: 'Fredericka the Great', cursive;
-    font-size: 64px;
-    font-weight: bold;
+header .logo {
+  font-family: var(--font-display);
+  font-size: var(--fs-hero);
+  font-weight: 700;
+  line-height: 1.05;
 }
-
-header div a, header nav a, footer a {
-    color: #08c;
-}
+header .logo a { text-decoration: none; }
 
 header nav {
-    font-size: 24px;
-    font-weight: bold;
-    margin-top: 30px;
-    text-align: center;
-    text-transform: uppercase;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .25rem 1.25rem;
+  margin-top: var(--space-2);
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .01em;
 }
+header nav a { text-decoration: none; }
+header nav a:hover { text-decoration: underline; }
 
-header nav a {
-    margin-left: 20px;
-    margin-right: 20px;
-}
-
-footer {
-    background: #343434;
-    color: #EEE;
-    font-size: 12px;
-    padding: 8px 0px 8px 0px;
-    text-align: center;
-    position:fixed;
-    bottom:0;
-    left:0;
-    width:100%;
-}
-
-h1 {
-    font-size: 32px;
-}
-
-h2 {
-    font-size: 20px;
-}
-
-h3 {
-    font-size: 14px;
-    font-weight: bolder;
-    text-decoration: underline;
-}
-
-section.header {
-    color: #555;
-    font-size: 14px;
-    font-style: italic;
-}
-
+/* 6. Content ------------------------------------------------------ */
 main {
-    background: white;
-    margin-bottom: 70px;
-    width: 100%;
-    box-sizing: border-box;
-    padding: 30px 20px 150px 20px;
+  flex: 1;
+  margin-bottom: var(--space-4);
+  padding: var(--space-4) var(--space-3);
+  background: var(--surface);
 }
 
-main div.info {
-    max-width: 600px;
-    margin: auto;
-    line-height: 1em;
-    text-transform: uppercase;
-    font-weight: 700;
-    font-family: arial;
-    color: #AAA;
-    font-size: .8em;
-    margin-bottom: 2em;
+/* Keep prose at a readable measure, regardless of container width. */
+main :where(h1, h2, h3, h4, h5, h6, p, ul, ol, dl,
+            blockquote, pre, figure, table, details) {
+  max-width: var(--measure);
+  margin-inline: auto;
 }
 
-main p, main h1, main h2, main h3, main h4, main h5, main ol, main ul, main blockquote, main pre, main details {
-    max-width: 600px;
-    margin: auto;
-    line-height: 1.75em;
+main :where(p, ul, ol, dl, blockquote, pre, figure, table, details) {
+  margin-block: 1em;
+}
+main :where(h1, h2, h3, h4, h5, h6) {
+  margin-block: 1.6em .4em;
+  line-height: 1.25;
+  font-weight: 600;
+}
+main :where(h1, h2, h3, h4, h5, h6) + :where(p, ul, ol, pre, blockquote, figure) {
+  margin-block-start: .4em;
 }
 
-main h1, main h2, main h3, main h4, main h5, main ol, main ul, main pre, main p, main div, main details {
-    margin-top: 1.8em;
-    margin-bottom: 0.5em;
-    line-height: 2em;
-}
+main h1 { font-size: var(--fs-3); }
+main h2 { font-size: var(--fs-2); }
+main h3 { font-size: var(--fs-1); }
+main h4, main h5, main h6 { font-size: var(--fs-0); }
 
-main h1+p, main h2+p, main h3+p, main h4+p, main h5+p {
-    margin-top: 0.9em;
-}
-
-main table {
-    max-width: 100%;
-    padding: 5%;
-    margin-right: 0px;
-    font-size: small;
-}
-
-main tr.even {
-    background-color: #CCC;
-}
-    
-main img {
-    padding: 5%;
-    min-width:25%;
-    max-width: 50%;
-}
+main ul, main ol { padding-left: 1.25em; }
 
 main blockquote {
-    padding-left: 1em;
-    box-sizing: border-box;
-    border-left: 2px solid #CCC;
+  padding-left: 1em;
+  border-left: 3px solid var(--line);
+  color: var(--ink-soft);
 }
 
 main .date {
-    text-align: right;
-    font-size: 12px;
-    font-style: italic;
-    color: #888;
+  text-align: right;
+  font-size: var(--fs-sm);
+  font-style: italic;
+  color: var(--ink-muted);
 }
 
-pre, code 
-    {
-    background-color: #eee;
-    }
-
+/* 7. Code --------------------------------------------------------- */
+code {
+  padding: .15em .35em;
+  border-radius: var(--radius);
+  background: var(--code-bg);
+  font-family: var(--font-mono);
+  font-size: .9em;
+}
 pre {
-    box-sizing: border-box;
-    padding: 1em;
-    white-space: pre;
-    overflow: auto;
+  padding: 1em;
+  border-radius: var(--radius);
+  background: var(--code-bg);
+  overflow-x: auto;
+  line-height: 1.5;
+}
+pre code { padding: 0; background: none; font-size: .85em; }
+
+/* 8. Tables (skip pandoc's line-number tables) -------------------- */
+main table:not(.sourceCode) { border-collapse: collapse; font-size: .95rem; }
+main table:not(.sourceCode) :where(th, td) {
+  padding: .4em .7em;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+main table:not(.sourceCode) tbody tr:nth-child(even) { background: #f5f5f5; }
+
+/* 9. Media -------------------------------------------------------- */
+main img { max-width: 100%; height: auto; }
+
+/* 10. Footer ------------------------------------------------------ */
+footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+  padding: var(--space-2);
+  background: var(--footer-bg);
+  color: var(--footer-ink);
+  text-align: center;
+  font-size: var(--fs-sm);
+}
+footer a { text-decoration: underline; text-underline-offset: .15em; }
+
+/* 11. Responsive -------------------------------------------------- */
+@media (max-width: 40rem) {
+  header { padding-top: var(--space-2); }
+  main { padding: var(--space-3) var(--space-2); }
+  header nav { font-size: 1rem; gap: .2rem .9rem; }
 }
 
-code /* All inline code spans */
-    {
-    }
-
-p > code, li > code /* Code spans in paragraphs and tight lists */
-    {
-    /* Pad a little from adjacent text */
-    padding-left:  2px;
-    padding-right: 2px;
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
 }
 
-li > p code /* Code span in a loose list */
-    {
-    /* We have room for some more background color above and below */
-    padding: 2px;
+/* 12. Print ------------------------------------------------------- */
+@media print {
+  body { background: #fff; color: #000; }
+  header nav, footer { display: none; }
+  main { max-width: none; padding: 0; margin: 0; }
+  main :where(h1, h2, h3, h4, h5, h6, p, ul, ol, pre, blockquote) { max-width: none; }
+  a { color: #000; text-decoration: underline; }
 }
 
-/* Generated by pandoc. */
-table.sourceCode, tr.sourceCode, td.lineNumbers, td.sourceCode, table.sourceCode pre
-   { margin: 0; padding: 0; border: 0; vertical-align: baseline; border: none; }
-td.lineNumbers { border-right: 1px solid #AAAAAA; text-align: right; color: #AAAAAA; padding-right: 5px; padding-left: 5px; }
-td.sourceCode { padding-left: 5px; }
+/* 13. Pandoc source highlighting (colours unchanged) -------------- */
+table.sourceCode, tr.sourceCode, td.lineNumbers, td.sourceCode, table.sourceCode pre {
+  margin: 0; padding: 0; border: 0; vertical-align: baseline;
+}
+td.lineNumbers { border-right: 1px solid #aaa; text-align: right; color: #aaa; padding: 0 .4em; }
+td.sourceCode  { padding-left: .4em; }
 .sourceCode span.kw { color: #007020; font-weight: bold; }
 .sourceCode span.dt { color: #902000; }
-.sourceCode span.dv { color: #40a070; }
-.sourceCode span.bn { color: #40a070; }
+.sourceCode span.dv,
+.sourceCode span.bn,
 .sourceCode span.fl { color: #40a070; }
-.sourceCode span.ch { color: #4070a0; }
+.sourceCode span.ch,
 .sourceCode span.st { color: #4070a0; }
 .sourceCode span.co { color: #60a0b0; font-style: italic; }
 .sourceCode span.ot { color: #007020; }
 .sourceCode span.al { color: red; font-weight: bold; }
 .sourceCode span.fu { color: #06287e; }
-.sourceCode span.re { }
 .sourceCode span.er { color: red; font-weight: bold; }
