@@ -1112,7 +1112,7 @@ allow a proper performance evaluation to see the effect of the
 variable representation on the performance of syntax transformations.
 And of course my (not so) secret goal is to eventually use one of
 these representations for the definition of [Agda
-Core](https://jesper.sikanda.be/posts/veni-announcement.html)!
+Core](https://jesper.cx/posts/veni-announcement.html)!
 
 I'm very curious to hear your thoughts about this overview, whether I
 have missed any important criteria in this comparison, whether I have

@@ -1,4 +1,5 @@
 _agda
+_agda.stage
 _cache
 _site
 agda-ffi/dist
@@ -11,11 +12,10 @@ MAlonzo
 *#
 *~
 .#*
-_agda
-_cache
-_site
 dist
 dist-newstyle
 cabal.sandbox.config
 .cabal-sandbox
 deploy_website.sh
+.direnv
+result

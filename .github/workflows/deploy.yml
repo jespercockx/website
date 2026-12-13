@@ -1,0 +1,65 @@
+name: Build and deploy
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Agda and its libraries come from the nixpkgs Agda package set, which
+      # keeps them reproducible without pinning a specific Agda version.
+      - name: Install Nix
+        uses: cachix/install-nix-action@v30
+        with:
+          nix_path: nixpkgs=channel:nixos-25.11
+
+      # The site generator itself is built with the same GHC/cabal as locally.
+      - name: Set up GHC and cabal
+        uses: haskell-actions/setup@v2
+        with:
+          ghc-version: '9.10.3'
+          cabal-version: '3.14.2.0'
+
+      - name: Cache cabal store, Hakyll cache, and Agda interfaces
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cabal/store
+            ~/.cabal/packages
+            dist-newstyle
+            _cache
+            _agda
+            agda-posts/*.agdai
+          key: ${{ runner.os }}-site-${{ hashFiles('Website.cabal', 'site.hs') }}
+          restore-keys: |
+            ${{ runner.os }}-site-
+
+      - name: Build the site
+        run: |
+          cabal update
+          nix develop --command just build
+
+      - name: Deploy
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        env:
+          DEPLOY_DEST: ${{ secrets.DEPLOY_DEST }}
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+        run: |
+          set -euo pipefail
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          host=${DEPLOY_DEST#*@}
+          host=${host%%:*}
+          ssh-keyscan -H "$host" >> ~/.ssh/known_hosts 2>/dev/null
+          export RSYNC_RSH="ssh -i ~/.ssh/id_deploy -o IdentitiesOnly=yes"
+          ./deploy_website.sh

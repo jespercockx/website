@@ -158,7 +158,7 @@ I know.)
 This problem is something that has both frustrated and fascinated me
 from the very beginning I started working on type theory. During my
 master thesis, I worked on adding [*overlapping computation
-rules*](https://jesper.sikanda.be/files/overlapping-and-order-independent-patterns.pdf)
+rules*](https://jesper.cx/files/overlapping-and-order-independent-patterns.pdf)
 to make this problem go away *without* adding any explicit `rewrite`
 statements to the proof above.
 

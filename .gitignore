@@ -9,6 +9,7 @@ MAlonzo
 *~
 .#*
 _agda
+_agda.stage
 _cache
 _site
 dist
@@ -16,3 +17,11 @@ dist-newstyle
 cabal.sandbox.config
 .cabal-sandbox
 deploy_website.sh
+
+# Nix / direnv
+.direnv/
+/result
+/result-*
+
+# GHC environment files
+.ghc.environment.*

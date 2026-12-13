@@ -191,16 +191,16 @@ rewrite rules for *first-order* algebraic structures. From the
 examples of [the previous post in this
 series](hack-your-type-theory.html), it handles all of example 1,
 rules
-[`map-fuse`](https://jesper.sikanda.be/posts/hack-your-type-theory.html#8468)
+[`map-fuse`](https://jesper.cx/posts/hack-your-type-theory.html#8468)
 and
-[`map-++`](https://jesper.sikanda.be/posts/hack-your-type-theory.html#8599)
+[`map-++`](https://jesper.cx/posts/hack-your-type-theory.html#8599)
 from example 2, all of example 3, rule
-[`//-beta`](https://jesper.sikanda.be/posts/hack-your-type-theory.html#14055)
+[`//-beta`](https://jesper.cx/posts/hack-your-type-theory.html#14055)
 from example 4, rules
-[`catch-true`](https://jesper.sikanda.be/posts/hack-your-type-theory.html#16412),
-[`catch-false`](https://jesper.sikanda.be/posts/hack-your-type-theory.html#16504),
+[`catch-true`](https://jesper.cx/posts/hack-your-type-theory.html#16412),
+[`catch-false`](https://jesper.cx/posts/hack-your-type-theory.html#16504),
 and
-[`catch-exc`](https://jesper.sikanda.be/posts/hack-your-type-theory.html#16597)
+[`catch-exc`](https://jesper.cx/posts/hack-your-type-theory.html#16597)
 from example 5, and the rules dealing with `Bool` in example 6.
 
 Most of the examples that don't work yet are excluded because they use
@@ -244,13 +244,13 @@ can be matched against.
 
 The rules above extend the pattern syntax to allow for bound variables
 in patterns, and allow for rules such as
-[`map-id`](https://jesper.sikanda.be/posts/hack-your-type-theory.html#8365)
+[`map-id`](https://jesper.cx/posts/hack-your-type-theory.html#8365)
 (i.e. `map (λ x → x) xs ≡ xs`). However, they do not yet constitute
 true higher-order rewriting (such as in rules
-[`raise-fun`](https://jesper.sikanda.be/posts/hack-your-type-theory.html#15878),
-[`cong-Π`](https://jesper.sikanda.be/posts/hack-your-type-theory.html#19131),
+[`raise-fun`](https://jesper.cx/posts/hack-your-type-theory.html#15878),
+[`cong-Π`](https://jesper.cx/posts/hack-your-type-theory.html#19131),
 and
-[`cong-λ`](https://jesper.sikanda.be/posts/hack-your-type-theory.html#19234)). For
+[`cong-λ`](https://jesper.cx/posts/hack-your-type-theory.html#19234)). For
 this we also consider pattern variables applied to arguments.
 
 As is well known, allowing arbitrary patterns as arguments to pattern
@@ -359,7 +359,7 @@ example, this allows us to postulate an equality proof `trustMe : (x y
 used in a similar way to Agda's built-in
 [`primTrustMe`](https://agda.readthedocs.io/en/v2.6.0.1/language/built-ins.html#primtrustme).
 Another example where non-linearity is used is the rule
-[`transportR-refl`](https://jesper.sikanda.be/posts/hack-your-type-theory.html#12887)
+[`transportR-refl`](https://jesper.cx/posts/hack-your-type-theory.html#12887)
 from example 4 in my previous post (it also needs irrelevance for
 `Prop`, see [issue #3525](https://github.com/agda/agda/issues/3525)
 for more details).
@@ -514,7 +514,7 @@ parameter. Since the type `Level` of universe levels is a first-class
 type in Agda, it interacts natively with rewrite rules: patterns can
 bind variables of type `Level` just as any other type. This allows us
 for example to define rewrite rules such as
-[`map-id`](https://jesper.sikanda.be/posts/hack-your-type-theory.html#8365)
+[`map-id`](https://jesper.cx/posts/hack-your-type-theory.html#8365)
 that work on level-polymorphic lists.
 
 The type `Level` also supports two operations `lsuc : Level → Level`
