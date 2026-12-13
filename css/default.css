@@ -1,10 +1,21 @@
 /* ==================================================================
    jesper.cx — main stylesheet
    ------------------------------------------------------------------
-   1 tokens · 2 base · 3 links · 4 layout · 5 header
+   0 fonts · 1 tokens · 2 base · 3 links · 4 layout · 5 header
    6 content · 7 code · 8 tables · 9 media · 10 footer
    11 responsive · 12 print · 13 pandoc highlighting
    ================================================================== */
+
+/* 0. Fonts -------------------------------------------------------- */
+/* The title font is self-hosted (SIL OFL 1.1); the body uses a system
+   stack, so the site makes no third-party font requests. */
+@font-face {
+  font-family: "Cabin Sketch";
+  src: url("/files/cabin-sketch.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
 
 /* 1. Tokens ------------------------------------------------------- */
 :root {
@@ -21,8 +32,8 @@
   --container: 50rem;    /* 800px */
   --measure:   37.5rem;  /* 600px */
 
-  --font-body:    "Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Fredericka the Great", var(--font-body);
+  --font-body:    system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Cabin Sketch", var(--font-body);
   --font-mono:    ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
   --fs-sm:   .85rem;
