@@ -2,12 +2,12 @@
 date: 2024-06-30
 title: A love letter to TTRPGs
 author: Jesper
-tags: ttrpg
+tags: personal, ttrpg
 ---
 
 While I mentioned my passion for tabletop role-playing games (TTRPGs) a [few](https://jesper.cx/posts/being-autistic.html) [times](https://jesper.cx/posts/ten-thinkers.html) before on this blog, I never dedicated a proper post to them. Let's fix that!
 
-In their essence, tabletop role-playing games are a kind of game where you and a few friends sit around a table and tell a story together. Traditionally, each player except for one embodies a single main character of the story, while one player (variously called the Game Master, Dungeon Master, Referee, Storyteller, Master of Ceremonies, or many other things) takes the role of all other characters and the world. The rules of the game help the players to create their characters and the game master to create the world. 
+In their essence, tabletop role-playing games are a kind of game where you and a few friends sit around a table and tell a story together. Traditionally, each player except for one embodies a single main character of the story, while one player (variously called the Game Master, Dungeon Master, Referee, Storyteller, Master of Ceremonies, or many other things) takes the role of all other characters and the world. The rules of the game help the players to create their characters and the game master to create the world.
 
 Much of the actual game happens through a conversation between the players, describing or enacting how their characters respond to the situation they are in. The rules describe how to handle uncertain situations that can come up in the game, such as sneaking past a guard, piloting a spaceship, banishing a ghost, swinging a sword at an orc, or guessing a person's secret feelings. However, unlike a typical board game, many things that happen in the story never require any of the game's rules!
 

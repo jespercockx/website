@@ -4,7 +4,7 @@ author: "Rick Rubin"
 score: 4
 date: 2024-04-25
 goodreads: https://www.goodreads.com/book/show/60965426
-tags: book
+tags: book, mindfulness
 ---
 
 "The universe is only as large as our perception of it. When we cultivate our awareness, we are expanding the universe."-- Rick Rubin
@@ -13,7 +13,7 @@ This is a book about the act of creating things - whether it is a painting, a bo
 
 If you are not already interested in both mindfulness and creativity, this book might not be for you. Yet if you do let yourself be taken in by it, it offers a profound and in-depth view on the process of creation as a way to practice mindfulness.
 
-The book gives little in the way of practical advice, especially in the beginning. It sometimes feels like it is composed of just inspirational quotes and woolly nothingness. It sketches a seemingly idealized and romanticized view of what it means to Create something. Yet given the subject matter, it feels like this is the right - and perhaps only - way to do justice to the concept of creativity. 
+The book gives little in the way of practical advice, especially in the beginning. It sometimes feels like it is composed of just inspirational quotes and woolly nothingness. It sketches a seemingly idealized and romanticized view of what it means to Create something. Yet given the subject matter, it feels like this is the right - and perhaps only - way to do justice to the concept of creativity.
 
 One other review said that this isn't a a book for creative people but rather for uncreative people who are fascinated by the idea of creativity. There might be some truth to that. But I don't find it a weakness of this book: one of the things is does is to dissolve this dichotomy between "creative people" and "uncreative people" and to give you permission to explore your innate creativity in every part of life. I think that's a message worth learning by self-identified creative and uncreative people alike.
 

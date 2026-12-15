@@ -2,7 +2,7 @@
 date: 2023-08-01
 title: Ten common writing issues in student papers
 author: Jesper
-tags: academia, teaching
+tags: teaching
 ---
 
 Good writing is important, and it takes time to get it right. Over the last couple of months, I have been reading and giving feedback on *way too many* papers written by bachelor students, master students, PhD students, and people who should really know better. To help both my students and my future self, I am thus inspired to write down some of the issues that I encountered again and again. I tried to keep them short and sweet, but I might come back to this post and expand it if there is interest (just shoot me an email or a toot). Also, I included some links to other sources that I find helpful at the bottom.

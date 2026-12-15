@@ -2,7 +2,7 @@
 date: 2024-02-10
 title: 6 Reasons in favor of a core language, and 5 against
 author: Jesper
-tags: agda, academia
+tags: agda
 ---
 
 As a person who has worked quite a bit on Agda, I sometimes get the question why Agda does not have a proper core language. And it's a valid question, given that most - if not all - closely related languages do have a (reasonably) well defined core language.
@@ -11,7 +11,7 @@ You might also have heard that I am working on implementing [a core language for
 
 This post is mostly meant as an overview, not going very deep into any of the points. But I hope it'll be useful as a reference and a starting point for further discussion.
 
-## PRO 1: It reduces the trusted code base 
+## PRO 1: It reduces the trusted code base
 
 The first and most obvious reason why you would want a core language is known as the *de Bruijn criterion*: if we can separate the generation of a proof from its verification, then we only need to care about the soundness of the checker and not the rest of the system. Since a core language is typically quite small, it is much easier to trust its implementation through either manual inspection or formal analysis.
 
@@ -19,7 +19,7 @@ The first and most obvious reason why you would want a core language is known as
 
 Related to the first point, even if you do not trust the result of the provided type checker for the core language, implementing an independent checker for a small core language is not a huge task: it will probably take days rather than years. One example of this is the [Kontroli](https://github.com/01mf02/kontroli-rs) checker for the LambdaPi language. There are probably many other examples of independent checkers but (surprisingly?) I haven't heard of them.
 
-**Update:** Sebastian Ullrich [writes](https://functional.cafe/@kha/111907745153466474): 
+**Update:** Sebastian Ullrich [writes](https://functional.cafe/@kha/111907745153466474):
 
 > Regarding existing external checkers, Chris Bailey has not only implemented one for Lean 4 in Rust but also written a whole book on how to do that
 > https://ammkrn.github.io/type_checking_in_lean4/
@@ -28,11 +28,11 @@ Related to the first point, even if you do not trust the result of the provided 
 ## PRO 3: You can't do meta-theory without one
 
 In the same line as the previous two, for the ultimate trustworthiness of your language you might want to develop its formal meta-theory either on paper or - ideally - in a proof assistant. You might prove basic properties such as confluence, type preservation (i.e. subject reduction), and progress, or tackle the big questions of logical soundness and strong normalization. Either way, you will not get very far doing this to a full-fledged surface language intended to be convenient to use, so having a core language is a must.
-  
+
 ## PRO 4: Syntactic sugar can be added without changing the backend
 
 Moving on to the more practical benefits of a core language, it provides a nice separation between the front-end of your language (which elaborates into the core language) and the back-end (which takes the core and compiles it to something executable). In particular, you can easily add new syntactic features to the surface language, as long as they can be desugared into the existing core, all without ever touching the core or backend.
- 
+
 ## PRO 5: It serves as a basis for metaprogramming
 
 Another practical benefit of a core language is that the AST of the core language is much simpler than that of the surface language, so it is much easier to analyze or transform code in it. This is particularly useful for user-facing features that generate or transform code, variously known as tactic languages, metaprogramming APIs, or compile-time reflection frameworks.

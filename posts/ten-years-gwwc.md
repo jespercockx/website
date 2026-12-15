@@ -2,7 +2,7 @@
 title: "10 Years of Giving What We Can"
 author: Jesper
 date: 2026-12-06
-tags: effective-altruism
+tags: effective-altruism, personal
 ---
 
 Here are some things I know or believe to be true:

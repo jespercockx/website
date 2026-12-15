@@ -2,7 +2,7 @@
 date: 2024-09-15
 title: Reflective journaling prompts
 author: Jesper
-tags: personal
+tags: personal, mindfulness
 ---
 
 This is a post about the practice of reflective journaling. I'm someone who likes to think about the world and myself and the relationship between the two, and writing down these thoughts makes them clearer and more concrete. However, sitting down in front of an empty page can be discouraging, and there is only so many times you can write about the feeling of sitting in front of an empty page before it gets really old. Journaling prompts are a great way to skip that part and get the ink flowing. So here is a list of prompts I've used over the past two years of (irregular) reflective journaling. You can easily find hundreds of prompts online (just search for `reflective journaling prompts') and there's nothing that makes these ones special, except that these are mine.

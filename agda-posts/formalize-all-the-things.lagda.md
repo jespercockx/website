@@ -2,7 +2,7 @@
 date: 2019-10-04
 title: Formalize all the things (in Agda)
 author: Jesper
-tags: agda, teaching
+tags: agda
 ---
 
 I quite often hear from people that they are interested in learning

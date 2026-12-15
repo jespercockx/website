@@ -2,7 +2,7 @@
 date: 2025-12-19
 title: The good places to submit your papers
 author: Jesper
-tags: academia, teaching
+tags: academia
 ---
 
 This week, the ACM made the monumental(ly stupid) decision to replace the

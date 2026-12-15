@@ -2,7 +2,7 @@
 date: 2024-07-17
 title: Functional Programming in the Netherlands
 author: Jesper
-tags: academia, teaching
+tags: teaching
 ---
 
 Back in January of this year, I had the honor of hosting the [`FP Dag'](https://www.tudelft.nl/fpday-2024-1) -- also known as the Dutch Functional Programming Day -- here in Delft. Apart from several entertaining and thought-provoking talks, we also had a discussion around functional programming in education. During this discussion, I gathered input from the participants on four questions:

@@ -4,16 +4,16 @@ author: "Joan Tollifson"
 score: 5
 date: 2025-11-22
 goodreads: https://www.goodreads.com/book/show/28552586
-tags: book
+tags: book, mindfulness
 ---
 
 This is a book about non-dual insight, something you could roughly describe as 'the direct experience of everything that happens as one undivided whole'. It straddles the line between spirituality, philosophy, psychology, and self-help. I'm unsure whether this is one of the most profound books that I've ever read, or complete nonsense. Perhaps it is both.
 
 This book is a bit of a paradox, since it is basically using a lot of words to point out something (or rather <i>every-thing</i> or perhaps <i>no-thing</i>) that resists being described in words, and in fact does not need to be described anyway since it is always already there. Despite this seemingly impossible task, it does succeed at pointing in the right direction, if you are able to let it carry you along.
 
-What I liked most about this book is how it relentlessly keeps pointing to the simplicity of its main message which really made me think deeply—and eventually stop thinking and just switch to a more direct way of experiencing which made the questions I was thinking about kind of dissolve and no longer seem relevant. This is a hard thing to describe (that's kind of the point of this book!) but an easy thing to experience. 
+What I liked most about this book is how it relentlessly keeps pointing to the simplicity of its main message which really made me think deeply—and eventually stop thinking and just switch to a more direct way of experiencing which made the questions I was thinking about kind of dissolve and no longer seem relevant. This is a hard thing to describe (that's kind of the point of this book!) but an easy thing to experience.
 
-My biggest criticism of the book is that it tells you again and again how there is nothing at all that you need to do. By itself this can be a powerful message, but it could also easily be misinterpreted to mean that it is fine to just sit all day doing nothing for the rest of your life, or we have no responsibility for our deeds towards others, or that there is no value in creating new things for the world. That is not actually what the book is saying, but the fact remains that it remains very light on the <i>moral</i> implications of this way of experiencing the world. 
+My biggest criticism of the book is that it tells you again and again how there is nothing at all that you need to do. By itself this can be a powerful message, but it could also easily be misinterpreted to mean that it is fine to just sit all day doing nothing for the rest of your life, or we have no responsibility for our deeds towards others, or that there is no value in creating new things for the world. That is not actually what the book is saying, but the fact remains that it remains very light on the <i>moral</i> implications of this way of experiencing the world.
 
 Another criticism you could have of this book is that it is unstructured and repetitive. It wanders and retraces and comes back to the same ideas again and again. I personally didn't mind and I think it actually helped me to better grasp (ha) the book. But for the purpose of this review, let me try to identify the main themes (10 of them!) and illustrate each of the themes with a few quotes from the book.
 
@@ -85,7 +85,7 @@ Another criticism you could have of this book is that it is unstructured and rep
 
 <blockquote>  "In many ordinary situations, to fixate exclusively on absolute truth and ignore relative truth can actually be a form of evasion, dishonesty, lack of compassion or downright stupidity."</blockquote>
 
-<blockquote>  "There are many biological, chemical, neurological, psychological, medical or social conditions that cannot be solved by awareness alone, and enlightenment does not mean that all of these problems are suddenly fixed. [Awareness] sees them with compassion and boundless love. It sees the light in the darkness. And it also doesn't hide in the light to avoid the darkness."  
+<blockquote>  "There are many biological, chemical, neurological, psychological, medical or social conditions that cannot be solved by awareness alone, and enlightenment does not mean that all of these problems are suddenly fixed. [Awareness] sees them with compassion and boundless love. It sees the light in the darkness. And it also doesn't hide in the light to avoid the darkness."
 </blockquote>
 
 In conclusion, who would I recommend this book to? If you are hoping to get something out of it or improve your life in some way, you will probably be disappointed (but who knows). On the other hand, if you have some experience with meditation or mindfulness and are feeling 'stuck' on your path, then reading this book might help to dissolve that feeling of stuckness. In any case, reading this book will certainly be an interesting experience that will make you reflect on the nature of awareness, the notion of self, free will, enlightenment, and the universe. If that sounds like something you'd enjoy, then I'd say you should absolutely give it a try.
